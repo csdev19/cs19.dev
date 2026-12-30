@@ -1,0 +1,47 @@
+---
+import { placeholderIconPath, projectIconSrc } from "./project-icons";
+
+interface Props {
+  slug: string;
+  /** Edge length in px. */
+  size: number;
+}
+
+const { slug, size } = Astro.props;
+const src = projectIconSrc(slug);
+---
+
+<div
+  class="tile grid shrink-0 place-items-center overflow-hidden border border-line text-ink-body"
+  style={`width:${size}px;height:${size}px;border-radius:${size / 4}px`}
+  aria-hidden="true"
+>
+  {
+    src ? (
+      <img src={src} alt="" width={size} height={size} class:list={["size-full", { pixelated: slug === "mypets" }]} />
+    ) : (
+      <svg
+        width={size / 2}
+        height={size / 2}
+        viewBox="0 0 22 22"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d={placeholderIconPath(slug)} />
+      </svg>
+    )
+  }
+</div>
+
+<style>
+  .tile {
+    background: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1.2px) center / 7px 7px var(--color-panel);
+    background-clip: padding-box;
+  }
+  .pixelated {
+    image-rendering: pixelated;
+  }
+</style>

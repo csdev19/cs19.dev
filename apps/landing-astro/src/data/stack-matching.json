@@ -1,0 +1,184 @@
+{
+  "stack_matching": [
+    {
+      "role_keyword": "React / Next.js",
+      "lead_employer": "superformula-mgm",
+      "lead_accomplishment_ids": ["acc-001", "acc-002"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "React Native / Mobile / Expo",
+      "lead_employer": "niway-2ulaundry",
+      "lead_accomplishment_ids": ["acc-008"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Angular",
+      "lead_employer": "niway-globaltask",
+      "lead_accomplishment_ids": ["acc-006"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "NestJS / Node.js backend",
+      "lead_employer": "niway-globaltask",
+      "lead_accomplishment_ids": ["acc-007", "acc-012"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Go / Golang",
+      "lead_employer": "niway-2ulaundry",
+      "lead_accomplishment_ids": [],
+      "priority": 2
+    },
+    {
+      "role_keyword": "Python / Django",
+      "lead_employer": "freelance-bank",
+      "lead_accomplishment_ids": ["acc-012"],
+      "priority": 2
+    },
+    {
+      "role_keyword": "Payments / Fintech / Stripe",
+      "lead_employer": "niway-gettrx",
+      "lead_accomplishment_ids": ["acc-009"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Multi-tenant / SaaS architecture",
+      "lead_employer": "niway-globaltask",
+      "lead_accomplishment_ids": ["acc-007"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "AWS infrastructure",
+      "lead_employer": "pamer",
+      "lead_accomplishment_ids": ["acc-013"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Serverless / Lambda",
+      "lead_employer": "smiledu",
+      "lead_accomplishment_ids": ["acc-014"],
+      "priority": 2
+    },
+    {
+      "role_keyword": "Design System / Component Library",
+      "lead_employer": "superformula-mgm",
+      "lead_accomplishment_ids": ["acc-002", "acc-003"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Animations / Framer Motion",
+      "lead_employer": "superformula-mgm",
+      "lead_accomplishment_ids": ["acc-003"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Radix UI / shadcn/ui",
+      "lead_employer": "superformula-mgm",
+      "lead_accomplishment_ids": ["acc-002"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Canvas / Drag-and-drop / Editor UI",
+      "lead_employer": "gnp",
+      "lead_accomplishment_ids": ["acc-010"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Real-time / WebSockets",
+      "lead_employer": "empat-speech",
+      "lead_accomplishment_ids": ["acc-017", "acc-008"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "AI / LLM / OpenAI / Anthropic",
+      "lead_employer": null,
+      "lead_accomplishment_ids": [],
+      "priority": 2
+    },
+    {
+      "role_keyword": "Team leadership / Hiring",
+      "lead_employer": "smiledu",
+      "lead_accomplishment_ids": ["acc-015"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Zero-to-one / Startup",
+      "lead_employer": "pamer",
+      "lead_accomplishment_ids": ["acc-013"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Web scraping / Automation",
+      "lead_employer": "gnp",
+      "lead_accomplishment_ids": ["acc-011"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Google Sheets / Reporting",
+      "lead_employer": "gnp",
+      "lead_accomplishment_ids": [],
+      "priority": 2
+    },
+    {
+      "role_keyword": "fly.io / Edge / Cloudflare Workers",
+      "lead_employer": "empat-speech",
+      "lead_accomplishment_ids": ["acc-017"],
+      "priority": 2
+    },
+    {
+      "role_keyword": "Accessibility / WCAG",
+      "lead_employer": "superformula-mgm",
+      "lead_accomplishment_ids": ["acc-002"],
+      "priority": 1
+    },
+    {
+      "role_keyword": "Vue",
+      "lead_employer": "cedhinfo",
+      "lead_accomplishment_ids": [],
+      "priority": 3
+    },
+    {
+      "role_keyword": "Electron / Desktop",
+      "lead_employer": null,
+      "lead_accomplishment_ids": [],
+      "priority": 3
+    },
+    {
+      "role_keyword": "Hono / Edge APIs",
+      "lead_employer": null,
+      "lead_accomplishment_ids": [],
+      "priority": 2
+    },
+    {
+      "role_keyword": "Convex",
+      "lead_employer": null,
+      "lead_accomplishment_ids": [],
+      "priority": 3
+    },
+    {
+      "role_keyword": "Astro",
+      "lead_employer": null,
+      "lead_accomplishment_ids": [],
+      "priority": 3
+    },
+    {
+      "role_keyword": "Redis",
+      "lead_employer": null,
+      "lead_accomplishment_ids": [],
+      "priority": 2
+    },
+    {
+      "role_keyword": "Zustand",
+      "lead_employer": null,
+      "lead_accomplishment_ids": [],
+      "priority": 2
+    },
+    {
+      "role_keyword": "Monorepo / Turborepo",
+      "lead_employer": "superformula-mgm",
+      "lead_accomplishment_ids": ["acc-005"],
+      "priority": 2
+    }
+  ]
+}

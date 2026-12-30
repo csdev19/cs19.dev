@@ -1,0 +1,47 @@
+{
+  "name": "landing-astro",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "generate-cv": "bun run scripts/generate-cv.ts",
+    "generate-cv:all": "bun run scripts/generate-cv.ts all",
+    "generate-cv:frontend": "bun run scripts/generate-cv.ts frontend",
+    "generate-cv:backend": "bun run scripts/generate-cv.ts backend",
+    "generate-cv:fullstack": "bun run scripts/generate-cv.ts fullstack",
+    "generate-og": "bun run scripts/generate-og.ts",
+    "check-content": "bun run scripts/check-content.ts",
+    "check-types": "astro check",
+    "lint-blog": "bun run scripts/lint-blog.ts"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^13.1.7",
+    "@astrojs/react": "^5.0.2",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.3",
+    "@cs19/web-ui": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "astro": "^6.1.1",
+    "clsx": "^2.1.1",
+    "docx": "^9.6.1",
+    "mermaid": "^11.16.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwindcss": "catalog:"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/typography": "^0.5.20",
+    "satori": "^0.33.3",
+    "vite-tsconfig-paths": "^5.1.4"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

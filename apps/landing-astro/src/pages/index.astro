@@ -1,0 +1,163 @@
+---
+import SectionHeading from "../components/section-heading.astro";
+import SocialLinks from "../components/social-links.astro";
+import { getJob, personal } from "../data";
+import ProjectCard from "../features/projects/project-card.astro";
+import Layout from "../layouts/Layout.astro";
+import { formatDate, getPublishedPosts, postUrl } from "../lib/blog";
+import { GITHUB_URL } from "../lib/constants";
+import { getHomeProjects, getProjects } from "../lib/projects";
+
+const LATEST_COUNT = 4;
+
+const posts = await getPublishedPosts();
+const latestPosts = posts.slice(0, LATEST_COUNT);
+// The StyleX sentence points at a post, so it waits until one is published.
+const stylexPost = posts.find((post) => post.data.slug.includes("stylex"));
+
+const homeProjects = await getHomeProjects();
+const projectCount = (await getProjects()).length;
+
+/** "2023–2026", from the job history that /experience/ renders. */
+function jobYears(jobId: string): string {
+  const job = getJob(jobId);
+  if (!job || !job.start_date || !job.end_date) throw new Error(`No dates for job "${jobId}"`);
+  return `${job.start_date.slice(0, 4)}–${job.end_date.slice(0, 4)}`;
+}
+
+const journey = [
+  {
+    name: "Niway",
+    when: "now",
+    text: "My own company. Desktop and web products, most with Quechua names.",
+    dot: "bg-mark",
+  },
+  {
+    name: "Toptal",
+    when: "now",
+    text: "Freelance full-stack work for US teams.",
+    dot: "bg-amber",
+  },
+  {
+    name: "MGM, with Superformula",
+    when: jobYears("superformula-mgm"),
+    text: "Micro-frontends and a 50-component design system, in React and Next.js.",
+    dot: "bg-[#5c5c68]",
+  },
+  {
+    name: "2ULaundry",
+    when: jobYears("niway-2ulaundry"),
+    text: "Consumer and driver apps in React Native.",
+    dot: "bg-[#5c5c68]",
+  },
+];
+
+// Person markup so search engines can tie the name, the role and the profiles
+// together instead of inferring them from the copy.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Cristian",
+  jobTitle: personal.personal_info.title,
+  description: personal.personal_info.bio,
+  url: "https://cs19.dev",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lima",
+    addressCountry: "PE",
+  },
+  sameAs: [
+    GITHUB_URL,
+    personal.social_links.twitter,
+    personal.social_links.youtube,
+  ],
+};
+// set:html keeps a self-closing <script> out of the template, which trips
+// oxlint's Astro parser.
+const jsonLdTag = `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
+---
+
+<Layout
+  title="Cristian — Senior Full-Stack Developer"
+  description="Senior full-stack developer in Lima, 9+ years with US teams. Builds products with AI and products that use AI under Niway, and shows how on YouTube."
+  image="/og/default.png"
+  banner="tall"
+>
+  <Fragment slot="head" set:html={jsonLdTag} />
+
+  <section class="pt-[72px] sm:pt-[116px]">
+    <div class="flex flex-wrap items-center gap-x-2">
+      <h1 class="page-title">Cristian</h1>
+      <SocialLinks />
+    </div>
+    <p class="page-note">senior full-stack developer · building under Niway</p>
+    <div class="mt-5 flex flex-col gap-3 text-pretty">
+      <p>
+        I build products with AI, and products that put AI to work, from enterprise platforms for US teams to my own
+        desktop and web apps under <a class="ln" href="https://niway.dev">Niway</a>.
+      </p>
+      <p>
+        9+ years shipping TypeScript, React, and Electron. I document the architecture and real trade-offs on <a
+          class="ln"
+          href={personal.social_links.youtube}>YouTube</a
+        > and in my <a class="ln" href="/blog/">writing</a>.
+      </p>
+      {
+        stylexPost && (
+          <p>
+            Lately unifying desktop &amp; web tokens with <a class="ln" href={postUrl(stylexPost)}>StyleX</a>.
+            <span class="ml-1.5 font-hand text-[19px] leading-none font-medium whitespace-nowrap text-amber">
+              ← read the note
+            </span>
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="mt-[52px]">
+    <SectionHeading title="What I'm building" href="/projects/" linkLabel={`All ${projectCount} projects →`} />
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      {homeProjects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="mt-[52px]">
+    <SectionHeading title="Writing" href="/blog/" linkLabel="All writing →" />
+    <ul class="mt-1.5">
+      {
+        latestPosts.map((post) => (
+          <li>
+            <a href={postUrl(post)} class="row flex items-baseline justify-between gap-5 py-2.5">
+              <span class="row-title text-ink-row">{post.data.title}</span>
+              <time datetime={post.data.pubDate.toISOString()} class="meta shrink-0">
+                {formatDate(post.data.pubDate)}
+              </time>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="journey" class="mt-[52px]">
+    <SectionHeading title="Journey" href="/experience/" linkLabel="Full experience →" />
+    <ol class="trail mt-5 flex flex-col gap-[22px] pl-[26px]">
+      {
+        journey.map(({ name, when, text, dot }) => (
+          <li class="relative">
+            <span
+              aria-hidden="true"
+              class:list={["absolute top-2 -left-[25px] size-[7px] rotate-45 ring-4 ring-page", dot]}
+            />
+            <div class="flex items-baseline justify-between gap-5">
+              <h3 class="font-medium text-ink">{name}</h3>
+              <span class="meta shrink-0">{when}</span>
+            </div>
+            <p class="text-sm text-ink-soft">{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Layout>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#000e1f"/>
+      <stop offset="1" stop-color="#0a0a12"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff338f"/>
+      <stop offset="1" stop-color="#f6ae13"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ff9c00"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="8" fill="url(#brand)"/>
+
+  <g font-family="Poppins, Helvetica, Arial, sans-serif" fill="#f2f2f7">
+    <text x="80" y="120" font-size="44" font-weight="700">Recording the screen in Electron</text>
+    <text x="80" y="175" font-size="44" font-weight="700" fill="#f6ae13">without FFmpeg</text>
+  </g>
+
+  <!-- pipeline -->
+  <g font-family="Menlo, monospace" font-size="19" fill="#f2f2f7">
+    <rect x="80" y="270" width="200" height="120" rx="14" fill="#001226" stroke="#e91e63" stroke-width="2"/>
+    <text x="180" y="320" text-anchor="middle">screen</text>
+    <text x="180" y="350" text-anchor="middle">mic · audio</text>
+
+    <rect x="390" y="270" width="280" height="120" rx="14" fill="#001226" stroke="#e91e63" stroke-width="2"/>
+    <text x="530" y="313" text-anchor="middle" fill="#ff338f" font-weight="700">mediabunny</text>
+    <text x="530" y="341" text-anchor="middle">WebCodecs · H.264</text>
+    <text x="530" y="367" text-anchor="middle">Mp4OutputFormat</text>
+
+    <rect x="780" y="270" width="340" height="120" rx="14" fill="#001226" stroke="#f6ae13" stroke-width="2"/>
+    <text x="950" y="313" text-anchor="middle">fd.write(buf, 0, len,</text>
+    <text x="950" y="341" text-anchor="middle" fill="#f6ae13">position)</text>
+    <text x="950" y="367" text-anchor="middle">seekable .mp4</text>
+  </g>
+  <g stroke="#ff9c00" stroke-width="3" fill="none" marker-end="url(#arr)">
+    <path d="M280 330 L385 330"/>
+    <path d="M670 330 L775 330"/>
+  </g>
+  <text x="725" y="310" font-family="Menlo, monospace" font-size="15" fill="#b6b6b6" text-anchor="middle">IPC</text>
+
+  <g font-family="Poppins, Helvetica, Arial, sans-serif" font-size="22" fill="#b6b6b6">
+    <text x="80" y="490">~200 fps hardware encode · ~70 kB instead of 80 MB of binaries</text>
+    <text x="80" y="530">seekable MP4 from the first byte</text>
+  </g>
+  <text x="80" y="590" font-family="Poppins, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#ff338f">kaipu.app — Building Kaipu Record #2</text>
+</svg>

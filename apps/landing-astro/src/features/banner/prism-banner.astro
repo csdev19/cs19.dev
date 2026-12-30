@@ -1,0 +1,17 @@
+---
+interface Props {
+  height: number;
+}
+
+const { height } = Astro.props;
+---
+
+<div aria-hidden="true" class="absolute inset-x-0 top-0 overflow-hidden" style={`height:${height}px`}>
+  <canvas data-prism-banner class="block size-full"></canvas>
+</div>
+
+<script>
+  import { mountPrismBanner } from "./prism-banner";
+
+  document.querySelectorAll<HTMLCanvasElement>("canvas[data-prism-banner]").forEach(mountPrismBanner);
+</script>

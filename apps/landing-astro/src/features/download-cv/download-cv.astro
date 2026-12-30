@@ -1,0 +1,28 @@
+---
+import { CV_PROFILE_LABELS } from "../../lib/cv-builder";
+---
+
+<!-- The files are generated in the browser, so this only shows with JavaScript. -->
+<details data-download-cv hidden class="relative [&[hidden]]:hidden">
+  <summary class="flex min-h-11 items-center gap-2 text-[13px] text-ink-faint hover:text-ink">Download CV ↓</summary>
+  <ul class="absolute top-full right-0 z-10 w-max rounded-[10px] border border-line-strong bg-panel p-1.5">
+    {
+      Object.entries(CV_PROFILE_LABELS).map(([profile, label]) => (
+        <li>
+          <button
+            type="button"
+            data-profile={profile}
+            class="flex min-h-11 w-full cursor-pointer items-center rounded-md px-3 text-[13.5px] text-ink-body hover:bg-panel-hover hover:text-ink disabled:cursor-wait disabled:opacity-60"
+          >
+            {label}
+          </button>
+        </li>
+      ))
+    }
+    <li data-status role="status" class="px-3 text-[13px] text-ink-soft"></li>
+  </ul>
+</details>
+
+<script>
+  import "./download-cv";
+</script>

@@ -1,0 +1,107 @@
+{
+  "personal_info": {
+    "display_name": "Cristian",
+    "title": "Senior Full-Stack Developer",
+    "years_of_experience": "9+",
+    "bio": "A Senior Full-Stack Developer with 9+ years of experience building products with AI and products that put AI to work, from enterprise platforms for US teams to independent products under Niway",
+    "location": "Lima, Peru",
+    "timezone": "GMT-5",
+    "availability": "8 AM - 8 PM Central Time (CT)",
+    "languages": {
+      "english": {
+        "level": "B2+",
+        "description": "conversational",
+        "work_experience": "5+ years with U.S.-based and international teams (async and sync)"
+      },
+      "spanish": {
+        "level": "Native"
+      }
+    }
+  },
+  "social_links": {
+    "github": "https://github.com/csdev19",
+    "youtube": "https://www.youtube.com/channel/UCbcKdTfx7bE4bim6yynimZw",
+    "twitter": "https://twitter.com/csdev19"
+  },
+  "education": {
+    "degree": "Systems Engineer",
+    "institution": "National Technological University of Lima South",
+    "location": "Lima, Peru",
+    "start_date": "2016-08",
+    "end_date": "2022-12"
+  },
+  "certifications": [
+    {
+      "cert_id": "cert-accessibility",
+      "name": "Accessibility Certification",
+      "issuer": "TPGI",
+      "date": "2023-12",
+      "category": "accessibility"
+    },
+    {
+      "cert_id": "cert-angular",
+      "name": "Angular Certification",
+      "issuer": "Angular Training",
+      "date": "2023-12",
+      "category": "frontend"
+    },
+    {
+      "cert_id": "cert-mongodb",
+      "name": "M001: MongoDB Basics",
+      "issuer": "MongoDB University",
+      "date": "2021-03",
+      "category": "database"
+    },
+    {
+      "cert_id": "cert-aws-serverless",
+      "name": "AWS Fundamentals: Building Serverless",
+      "issuer": "Coursera / AWS",
+      "date": "2020",
+      "category": "cloud"
+    },
+    {
+      "cert_id": "cert-aws-cloud-native",
+      "name": "AWS Fundamentals: Going Cloud-Native",
+      "issuer": "Coursera / AWS",
+      "date": "2020",
+      "category": "cloud"
+    },
+    {
+      "cert_id": "cert-aws-security",
+      "name": "AWS Fundamentals: Addressing Security Risk",
+      "issuer": "Coursera / AWS",
+      "date": "2020",
+      "category": "cloud"
+    }
+  ],
+  "rotating_taglines": [
+    {
+      "emoji": "🚀",
+      "text": "I am a software developer by passion, vocation and profession"
+    },
+    {
+      "emoji": "🙌",
+      "text": "I love to learn and share knowledge"
+    },
+    {
+      "emoji": "🏃",
+      "text": "I love working in agile environments where I can grow together with the team"
+    },
+    {
+      "emoji": "💪",
+      "text": "I like to help people enter the world of development"
+    },
+    {
+      "emoji": "🧓",
+      "text": "I usually write and make videos about technology in my spare time"
+    }
+  ],
+  "notable_events": [
+    {
+      "event_id": "gsoc-2018",
+      "title": "Peru Rumbo GSoC 2018",
+      "description": "Started career in Peru Rumbo GSoC 2018 as Top 1",
+      "url": "https://wiki.gnome.org/Hackfests/PeruRumboGSoC2018"
+    }
+  ]
+}

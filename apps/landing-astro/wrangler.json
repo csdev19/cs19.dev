@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "csdev-landing",
+  "compatibility_date": "2026-04-05",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "cs19.dev/*",
+      "zone_name": "cs19.dev"
+    },
+    {
+      "pattern": "www.cs19.dev/*",
+      "zone_name": "cs19.dev"
+    }
+  ],
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS"
+  }
+}

@@ -1,0 +1,31 @@
+name: Agent review
+# Wachi Reviewer: advisory PR review. Needs the repository secret CLAUDE_CODE_OAUTH_TOKEN
+# (made with `claude setup-token`; the review runs on the Claude subscription).
+# Follows the floating `@v1` tag: each stable 1.x release, security fixes included, runs here
+# without editing this file. A breaking change ships as v2 and needs this line edited. The cost:
+# a new release runs with this repository's credentials before anyone here has read it. To hold
+# one version, pin an exact tag or a full commit SHA instead.
+# First install: the installing pull request gets only the automatic review. `/wachiman review`
+# and thread replies work from the next pull request, because `issue_comment` runs from the default branch.
+# `synchronize` reviews every push, only the commits new since the last review (a rebase with no
+# content change costs nothing), after a 180 s debounce so a newer push cancels it unspent.
+# `pull_request_review_comment` answers the operator's replies in review threads. The triggers live
+# here: bumping the pinned release does not add them.
+# Sonnet 5.5 high reviews directly (the product default since v1.12.0); the optional second-pass verifier is disabled.
+# The default caps still bound each run ($0.75 per batch, $3 per review, $6 for all automatic runs
+# on one pull request; `/wachiman review` is not limited by the last one).
+on:
+  pull_request: { types: [opened, ready_for_review, synchronize] }
+  pull_request_review_comment: { types: [created] }
+  issue_comment: { types: [created] }
+permissions: { contents: read, pull-requests: write, issues: read }
+jobs:
+  review:
+    uses: niway-dev/wachiman/.github/workflows/review.yml@v1
+    with:
+      operator: csdev19
+      model: claude-sonnet-5-5
+      effort: high
+      verify: false
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

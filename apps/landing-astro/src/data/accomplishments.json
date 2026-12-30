@@ -1,0 +1,210 @@
+{
+  "accomplishments": [
+    {
+      "id": "kc-001",
+      "text": "Accomplished a ~30% reduction in redundant API calls on a micro-frontend platform serving thousands of concurrent users, as measured by network request volume before and after migration, by replacing legacy fetch logic with TanStack Query's intelligent caching and request deduplication across React/Next.js applications",
+      "company": "Superformula / MGM Resorts",
+      "tags": ["frontend", "fullstack"]
+    },
+    {
+      "id": "kc-002",
+      "text": "Accomplished consistent UI delivery across 4+ global teams with zero visual regressions in production, as measured by cross-team component adoption and QA regression reports, by building an enterprise Design System with 50+ accessible components using Storybook, Styled Components, Jest, and Cypress",
+      "company": "Superformula / MGM Resorts",
+      "tags": ["frontend", "fullstack"]
+    },
+    {
+      "id": "kc-003",
+      "text": "Accomplished 1+ year of stable production usage with zero animation-related defects on a hospitality platform used by thousands, as measured by production incident logs and UX session recordings, by implementing Framer Motion transitions and Radix UI (shadcn/ui) component patterns with Tailwind CSS",
+      "company": "Superformula / MGM Resorts",
+      "tags": ["frontend"]
+    },
+    {
+      "id": "kc-004",
+      "text": "Accomplished shipping 2 production mobile apps to App Store and Google Play with real-time GPS tracking, as measured by successful dual-platform releases via EAS Builds, by building consumer and driver experiences from scratch using React Native/Expo with complex scheduling UI and push notifications",
+      "company": "2ULaundry",
+      "tags": ["frontend", "fullstack"]
+    },
+    {
+      "id": "kc-005",
+      "text": "Accomplished elimination of navigation jank and scroll performance issues on Android and iOS, as measured by frame rate profiling and user-reported lag incidents dropping to zero, by refactoring core React Native modules and optimizing data synchronization patterns",
+      "company": "2ULaundry",
+      "tags": ["frontend"]
+    },
+    {
+      "id": "kc-006",
+      "text": "Accomplished parallel feature delivery across multiple teams without cross-team coordination overhead, as measured by independent release cadences on a shared component library, by architecting a micro-frontend foundation using Angular, Storybook, and atomic design principles for a fintech platform",
+      "company": "GETTRX",
+      "tags": ["frontend"]
+    },
+    {
+      "id": "kc-007",
+      "text": "Accomplished migration of 1,000+ live Angular components from v7 to v10 with zero production disruption, as measured by continuous active releases throughout the entire migration period, by applying strangler patterns and iframe-based isolation to incrementally replace legacy modules",
+      "company": "Globaltask",
+      "tags": ["frontend", "fullstack"]
+    },
+    {
+      "id": "kc-008",
+      "text": "Accomplished a 50% reduction in time to create new screens for the frontend team, as measured by average feature delivery cycle before and after adoption, by establishing a design system with Atomic Design principles and reusable component patterns on a Next.js platform",
+      "company": "Pamer",
+      "tags": ["frontend"]
+    },
+    {
+      "id": "kc-009",
+      "text": "Accomplished elimination of 5-10 minutes of manual review overhead per component for designers and developers, as measured by documented reduction in design handoff cycles, by implementing comprehensive Storybook documentation with interactive examples and usage guidelines",
+      "company": "Pamer",
+      "tags": ["frontend"]
+    },
+    {
+      "id": "kc-010",
+      "text": "Accomplished saving ~1 hour per week per admin user across all school locations, as measured by tracked task completion time before and after refactoring, by rebuilding the payments module UI with streamlined data flows, validation feedback, and error handling using Angular, Angular Material, and NGRX state management",
+      "company": "Smiledu",
+      "tags": ["frontend"]
+    },
+    {
+      "id": "kc-101",
+      "text": "Accomplished zero-downtime migration of a bank's entire backend, as measured by 0 service interruptions during the transition, by leading the rewrite from Django/Python to NestJS microservices with redesigned PostgreSQL schemas and new API contracts",
+      "company": "Major Peruvian Bank",
+      "tags": ["backend", "fullstack"]
+    },
+    {
+      "id": "kc-102",
+      "text": "Accomplished a 90% reduction in admin data retrieval time, as measured by query execution benchmarks on production reports, by optimizing SQL/PL/SQL stored procedures and indexing strategies in PostgreSQL",
+      "company": "Smiledu",
+      "tags": ["backend"]
+    },
+    {
+      "id": "kc-103",
+      "text": "Accomplished a 50% reduction in monthly server costs for an e-learning platform, as measured by cloud billing before and after migration, by re-architecting infrastructure from IBM Cloud to Heroku with right-sized resource allocation",
+      "company": "Cedhinfo",
+      "tags": ["backend"]
+    },
+    {
+      "id": "kc-104",
+      "text": "Accomplished 90% faster infrastructure provisioning for a SaaS platform, as measured by developer setup time dropping from days to under 1 hour, by automating AWS infrastructure (App Runner, RDS, S3) with CDK and NestJS backend services",
+      "company": "Pamer",
+      "tags": ["backend", "fullstack"]
+    },
+    {
+      "id": "kc-105",
+      "text": "Accomplished reliable real-time transaction processing for a payment facilitation platform, as measured by zero failed payment events in Stripe webhook handling at scale, by building a TypeScript-first backend with idempotent webhook processing and retry logic",
+      "company": "GETTRX",
+      "tags": ["backend"]
+    },
+    {
+      "id": "kc-106",
+      "text": "Accomplished a 25% reduction in page load times for an e-learning platform, as measured by server response time benchmarks, by optimizing complex MongoDB aggregation pipelines and adding strategic query indexes",
+      "company": "Cedhinfo",
+      "tags": ["backend"]
+    },
+    {
+      "id": "kc-107",
+      "text": "Accomplished ~1 hour/week time savings per admin user across all school locations, as measured by task completion time before and after release, by refactoring the payments module backend with streamlined validation, error handling, and serverless Lambda/API Gateway architecture on AWS",
+      "company": "Smiledu",
+      "tags": ["backend"]
+    },
+    {
+      "id": "kc-108",
+      "text": "Accomplished a 10% increase in platform sales, as measured by monthly transaction volume, by integrating CULQI and Mercado Pago payment gateways with automated reconciliation and webhook-driven order fulfillment",
+      "company": "Cedhinfo",
+      "tags": ["backend"]
+    },
+    {
+      "id": "kc-109",
+      "text": "Accomplished stable multi-tenant backend serving multiple bank clients simultaneously, as measured by zero cross-tenant data leaks under bank-grade security audits, by designing tenant-isolated NestJS microservices with scoped database connections in a monorepo",
+      "company": "Globaltask",
+      "tags": ["backend", "fullstack"]
+    },
+    {
+      "id": "kc-110",
+      "text": "Accomplished real-time interactive therapy sessions for children with speech needs, as measured by sub-200ms latency on live game and video streams, by building WebSocket streaming infrastructure on fly.io with connection pooling and graceful reconnection handling",
+      "company": "Empat Speech",
+      "tags": ["backend"]
+    },
+    {
+      "id": "kc-201",
+      "text": "Accomplished a 25% increase in team delivery speed, as measured by sprint velocity and feature throughput, by conducting regular 1-to-1 mentoring sessions with junior developers and establishing structured knowledge-sharing practices across the engineering team",
+      "company": "Cedhinfo",
+      "tags": ["fullstack", "leadership"]
+    },
+    {
+      "id": "kc-202",
+      "text": "Accomplished a 2x increase in production deployment frequency, as measured by monthly release count, by leading the technology team through process improvements, CI/CD training, and establishing deployment standards that reduced release friction",
+      "company": "Cedhinfo",
+      "tags": ["fullstack", "leadership"]
+    },
+    {
+      "id": "kc-203",
+      "text": "Accomplished growing an engineering team from 0 to 2 developers with a 33% hire rate (2 selected from 6+ candidates), as measured by successful onboarding and retention, by designing and leading a transparent and empathetic recruitment process including technical interviews, culture-fit assessments, and structured onboarding",
+      "company": "Smiledu",
+      "tags": ["fullstack", "leadership"]
+    },
+    {
+      "id": "kc-204",
+      "text": "Accomplished a 50% reduction in new screen creation time across the frontend team, as measured by average development cycle per feature, by promoting the creation of a shared design system and championing component-driven development practices adopted by all team members",
+      "company": "Pamer",
+      "tags": ["fullstack", "leadership"]
+    },
+    {
+      "id": "kc-205",
+      "text": "Accomplished elimination of 5-10 minutes of review overhead per component, as measured by code review cycle time, by mentoring the team on documentation-first development and implementing Storybook-based component documentation as a standard practice",
+      "company": "Pamer",
+      "tags": ["fullstack", "leadership"]
+    },
+    {
+      "id": "kc-206",
+      "text": "Accomplished zero customer-facing incidents during high-risk feature rollouts across multiple cross-functional teams, as measured by production incident reports, by collaborating with QA, UX/UI, Accessibility, and Reliability teams to establish feature flag strategies and staged release workflows",
+      "company": "Superformula / MGM Resorts",
+      "tags": ["fullstack", "leadership"]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "kc-001",
+      "icon": "⚡",
+      "color": "#ff4154",
+      "text": "Reduced redundant API calls by ~30% via TanStack Query on a platform serving thousands of concurrent users.",
+      "company": "Superformula / MGM Resorts",
+      "job_id": "superformula-mgm"
+    },
+    {
+      "id": "kc-002",
+      "icon": "🎨",
+      "color": "#db7093",
+      "text": "Built enterprise Design System with 50+ components using Storybook, Styled Components, and Framer Motion.",
+      "company": "Superformula / MGM Resorts",
+      "job_id": "superformula-mgm"
+    },
+    {
+      "id": "kc-006",
+      "icon": "📱",
+      "color": "#61dafb",
+      "text": "Built consumer + driver mobile apps with real-time GPS tracking at 2ULaundry.",
+      "company": "2ULaundry",
+      "job_id": "niway-2ulaundry"
+    },
+    {
+      "id": "kc-007",
+      "icon": "🔄",
+      "color": "#dd0031",
+      "text": "Migrated 1,000+ Angular components (v7→v10) with zero disruption using strangler patterns.",
+      "company": "Globaltask",
+      "job_id": "niway-globaltask"
+    },
+    {
+      "id": "kc-101",
+      "icon": "🏗️",
+      "color": "#e0234e",
+      "text": "Led migration from Python/Django to Node.js/NestJS for a major Peruvian bank.",
+      "company": "Major Peruvian Bank",
+      "job_id": "freelance-bank"
+    },
+    {
+      "id": "kc-104",
+      "icon": "🚀",
+      "color": "#ef4444",
+      "text": "Built full SaaS platform from zero with Next.js, NestJS, and AWS infrastructure.",
+      "company": "Pamer",
+      "job_id": "pamer"
+    }
+  ]
+}

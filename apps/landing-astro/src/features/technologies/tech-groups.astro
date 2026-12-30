@@ -1,0 +1,26 @@
+---
+import type { TechnologyGroup } from "../../lib/technologies";
+
+interface Props {
+  groups: TechnologyGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+{
+  groups.map((group) => (
+    <div class="mt-4">
+      <h3 class="text-sm text-ink-soft">{group.title}</h3>
+      <ul class="flex flex-wrap gap-x-1.5">
+        {group.items.map((tech) => (
+          <li>
+            <a href={`/technologies/${tech.id}/`} class="flex min-h-11 items-center">
+              <span class="pill">{tech.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))
+}

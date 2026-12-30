@@ -1,0 +1,56 @@
+name: PR Verify ✅
+
+# The single gate every pull request pays: the exact same `bun run verify` the
+# pre-push hook runs locally — lint, format check, type-check, build.
+#
+# Replaces pr-validation.yml, which listed six loose steps no developer could
+# reproduce with one command. One script, one meaning of "green" for humans,
+# agents and CI: a green local `bun run verify` means a green PR.
+#
+# NO TESTS. Not a preference — there is not a single test file or vitest config
+# in this repo. Copying ripuy's release-tests.yml would add a green job that
+# runs nothing. For a static Astro site the build IS the test: if `astro build`
+# passes, the content collections validated their Zod schemas, imports resolve
+# and the pages render. Add `test` to the `verify` script the day a real suite
+# exists — CI needs no edit.
+#
+# See general-knowledge `conventions/ci-cd-pipeline-strategy.md`.
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify (lint, format, type-check, build)
+    runs-on: ubuntu-latest
+    # Skip Release Please's own release PR — it only bumps the version and
+    # writes the changelog.
+    if: ${{ !startsWith(github.head_ref, 'release-please--') }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.3.4
+
+      # No caching yet — deliberate. Ship a clean no-cache baseline first so the
+      # real per-PR cost is measurable, then add caching as a separate change.
+      # The documented lever is a `.turbo` cache keyed on `${{ github.sha }}`
+      # with a `turbo-` restore prefix.
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Verify
+        run: bun run verify

@@ -1,0 +1,155 @@
+---
+import { getImage } from "astro:assets";
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { formatDate, getPublishedPosts, postUrl, readingTime, tagLabel, tagUrl } from "../../lib/blog";
+import { getPostSources } from "../../lib/post-sources";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
+}
+
+const SHOWN_SOURCES = 6;
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, heroAlt, tags, draft } = post.data;
+const { Content, headings } = await render(post);
+const sections = headings.filter((heading) => heading.depth === 2);
+const sources = getPostSources(post.body);
+const sourceLists = [sources.slice(0, SHOWN_SOURCES), sources.slice(SHOWN_SOURCES)];
+// Posts on the voice model (docs/adr/0002) mark the author's own words;
+// those posts say how the rest was written.
+const hasHumanVoice = post.body?.includes('data-voice="human"') ?? false;
+
+// Social preview: a 1200×630 JPEG (LinkedIn/X do not reliably render webp/avif).
+const ogImage = await getImage({ src: heroImage, width: 1200, height: 630, format: "jpg", quality: 85 });
+const canonical = new URL(postUrl(post), Astro.site).toString();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  image: new URL(ogImage.src, Astro.site).toString(),
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  keywords: tags.join(", "),
+  url: canonical,
+  mainEntityOfPage: canonical,
+  author: { "@type": "Person", name: "Cristian", url: "https://cs19.dev" },
+  publisher: { "@type": "Person", name: "Cristian", url: "https://cs19.dev" },
+};
+// Emitted via set:html so the template holds no self-closing <script>, which
+// trips oxlint's Astro parser.
+const jsonLdTag = `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
+---
+
+<Layout
+  title={`${title} | cs19.dev`}
+  description={description}
+  image={ogImage.src}
+  imageAlt={heroAlt}
+  article={{ publishedTime: pubDate, modifiedTime: updatedDate, tags }}
+>
+  <Fragment slot="head" set:html={jsonLdTag} />
+
+  <article>
+    <header class="pt-[54px]">
+      <a href="/blog/" class="inline-flex min-h-11 items-center text-[13.5px] text-ink-soft hover:text-ink"
+        >← All writing</a
+      >
+      <h1 class="page-title mt-1.5">{title}</h1>
+      <p class="meta mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
+        {draft && <span class="text-amber">draft, visible in dev only</span>}
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && <span>updated {formatDate(updatedDate)}</span>}
+        <span>{readingTime(post.body)} min read</span>
+        {
+          tags.map((tag) => (
+            <a href={tagUrl(tag)} class="text-ink-faint hover:text-ink">
+              {tagLabel(tag)}
+            </a>
+          ))
+        }
+      </p>
+    </header>
+
+    {
+      sections.length > 1 && (
+        <details class="mt-5 border-y border-line">
+          <summary class="flex min-h-11 items-center gap-[9px] text-[13.5px] hover:text-ink">
+            <svg
+              aria-hidden="true"
+              class="chevron"
+              width="10"
+              height="10"
+              viewBox="0 0 10 10"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m3 1 4 4-4 4" />
+            </svg>
+            On this page
+          </summary>
+          <nav aria-label="On this page" class="flex flex-col pb-2.5 pl-[19px] text-sm">
+            {sections.map((heading) => (
+              <a href={`#${heading.slug}`} class="py-[5px] text-ink-soft hover:text-ink">
+                {heading.text}
+              </a>
+            ))}
+          </nav>
+        </details>
+      )
+    }
+
+    <div class="prose-craft prose mt-[26px]">
+      <Content />
+    </div>
+
+    {
+      hasHumanVoice && (
+        <p class="mt-9 text-sm text-ink-soft">
+          Blocks marked "Written by Cristian" are my own words, with only spelling and grammar fixed. The rest was
+          drafted with Claude from the source repository and reviewed by me.
+        </p>
+      )
+    }
+
+    {
+      sources.length > 0 && (
+        <footer class="mt-11 border-t border-line pt-3.5">
+          <h2 class="text-sm font-medium text-ink">Sources</h2>
+          {sourceLists.map((list, i) => {
+            if (list.length === 0) return null;
+            const items = (
+              <ol class="mt-1.5 list-decimal pl-5 text-sm text-ink-faint" start={i * SHOWN_SOURCES + 1}>
+                {list.map((source) => (
+                  <li class="py-[3px] wrap-anywhere">
+                    <a class="ln text-ink-row" href={source.url}>{source.label}</a>{source.detail !== source.label && `, ${source.detail}`}
+                  </li>
+                ))}
+              </ol>
+            );
+            if (i === 0) return items;
+            return (
+              <details>
+                <summary class="flex min-h-11 items-center text-[13px] text-ink-faint hover:text-ink">
+                  {list.length} more
+                </summary>
+                {items}
+              </details>
+            );
+          })}
+        </footer>
+      )
+    }
+  </article>
+</Layout>
+
+<script>
+  import "../../features/blog/mermaid-client";
+</script>

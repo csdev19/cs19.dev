@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+#
+# Runs the same gate as CI before anything leaves your machine.
+#
+# Pre-push, not pre-commit: it fires once, when you actually share, instead of
+# on every tiny commit — which is how pre-commit hooks end up bypassed.
+#
+# Enable it once per clone (it is not automatic, git does not track hook config):
+#
+#   git config core.hooksPath .githooks
+#
+# Bypass with `git push --no-verify` when you know what you are doing. CI runs
+# the identical script, so a bypass only defers the failure.
+
+set -e
+
+echo "→ pre-push: bun run verify"
+bun run verify

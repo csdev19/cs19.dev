@@ -1,0 +1,42 @@
+---
+import SectionHeading from "../../components/section-heading.astro";
+import ProjectRow from "../../features/projects/project-row.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getProjects, PROJECT_GROUPS } from "../../lib/projects";
+
+const projects = await getProjects();
+const WORDS = [
+  ..."zero one two three four five six seven eight nine ten".split(" "),
+  ..."eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" "),
+];
+const count = WORDS[projects.length] ?? projects.length;
+
+const groups = PROJECT_GROUPS.map((group) => ({
+  ...group,
+  items: projects.filter((p) => p.data.group === group.id),
+})).filter((group) => group.items.length > 0);
+---
+
+<Layout
+  title="Projects | cs19.dev"
+  description="Products Cristian designed and built under Niway — Kaipu Record, Wachiman, Yui, laqi, Rakoi, Tapuy and more — with the stack behind each one."
+  image="/og/projects.png"
+>
+  <section class="pt-[66px]">
+    <h1 class="page-title">Projects</h1>
+    <p class="page-note">{count} things, most of them named in Quechua</p>
+  </section>
+
+  {
+    groups.map((group) => (
+      <section class="mt-9">
+        <SectionHeading title={group.name} />
+        <ul class="mt-2">
+          {group.items.map((project) => (
+            <ProjectRow project={project} />
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Layout>

@@ -1,0 +1,80 @@
+---
+import { projectUrl, STATUS_LABEL, type Project } from "../../lib/projects";
+import ProjectIcon from "./project-icon.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, slug, tagline, blurb, status, url } = project.data;
+
+/**
+ * Where the colored dots show through, per product: record rings, a
+ * watchman's beam, a voice waveform, and lightning stripes.
+ */
+const DOT_MASKS: Record<string, string> = {
+  kaipu: "repeating-radial-gradient(circle at center, transparent 0 24px, rgb(0 0 0 / .75) 34px, transparent 46px)",
+  wachiman:
+    "conic-gradient(from 62deg at 50% 50%, rgb(0 0 0 / .8) 0deg, rgb(0 0 0 / .8) 50deg, transparent 58deg, transparent 180deg, rgb(0 0 0 / .3) 180deg, rgb(0 0 0 / .3) 230deg, transparent 238deg)",
+  yui: [
+    "radial-gradient(ellipse 22px 40px at 14% 50%, rgb(0 0 0 / .6) 60%, transparent)",
+    "radial-gradient(ellipse 18px 22px at 30% 50%, rgb(0 0 0 / .6) 60%, transparent)",
+    "radial-gradient(ellipse 18px 30px at 70% 50%, rgb(0 0 0 / .6) 60%, transparent)",
+    "radial-gradient(ellipse 22px 16px at 86% 50%, rgb(0 0 0 / .6) 60%, transparent)",
+  ].join(", "),
+  laqi: "repeating-linear-gradient(115deg, transparent 0 26px, rgb(0 0 0 / .75) 32px 42px, transparent 48px 62px)",
+};
+const mask = DOT_MASKS[slug];
+
+/** Dot colors, from each icon. Yui stays neutral: its violet is too close to laqi's. */
+const TINTS: Record<string, string> = {
+  kaipu: "#ff0051",
+  wachiman: "#ffe600",
+  yui: "#e4e4ea",
+  laqi: "#9a45ff",
+};
+const tint = TINTS[slug] ?? "#e4e4ea";
+---
+
+<a
+  href={url ?? projectUrl(project)}
+  class="flex flex-col rounded-[14px] border border-line bg-panel px-3 pt-3 pb-4 transition-colors hover:border-line-strong hover:bg-panel-hover"
+>
+  <div
+    class="art relative grid h-24 place-items-center overflow-hidden rounded-[9px] border border-white/6 bg-well"
+    style={`--tint:${tint}`}
+    aria-hidden="true"
+  >
+    <div class="dots absolute inset-0"></div>
+    {mask && <div class="dots dots-tinted absolute inset-0" style={`mask-image:${mask}`} />}
+    <div class="badge relative">
+      <ProjectIcon slug={slug} size={44} />
+    </div>
+  </div>
+  <div class="mt-[13px] flex items-center gap-2">
+    <h3 class="font-semibold tracking-[-0.01em] text-ink">{title}</h3>
+    {
+      status && (
+        <span class="rounded-full border border-white/12 px-[7px] py-px font-mono text-[11px] leading-normal text-ink-soft">
+          {STATUS_LABEL[status]}
+        </span>
+      )
+    }
+    <span aria-hidden="true" class="ml-auto text-ink-faint">↗</span>
+  </div>
+  <p class="mt-[5px] text-[13.5px] leading-normal text-ink-soft">{blurb ?? tagline}</p>
+</a>
+
+<style>
+  .dots {
+    background: radial-gradient(rgb(255 255 255 / 0.15) 1px, transparent 1.2px) center / 8px 8px;
+  }
+  .dots-tinted {
+    background-image: radial-gradient(var(--tint) 1.5px, transparent 1.8px);
+  }
+  .badge {
+    border-radius: 11px;
+    box-shadow: 0 0 0 6px var(--color-well);
+  }
+</style>

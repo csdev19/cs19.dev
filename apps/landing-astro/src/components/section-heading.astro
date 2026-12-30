@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  /** Optional link at the right edge, such as "All writing →". */
+  href?: string;
+  linkLabel?: string;
+}
+
+const { title, href, linkLabel } = Astro.props;
+---
+
+<div class="flex min-h-11 items-center justify-between border-b border-line">
+  <h2 class="text-sm font-medium text-ink">{title}</h2>
+  {
+    href && (
+      <a href={href} class="flex min-h-11 items-center text-[13px] text-ink-faint hover:text-ink">
+        {linkLabel}
+      </a>
+    )
+  }
+</div>

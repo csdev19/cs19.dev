@@ -1,0 +1,114 @@
+---
+import { formatDate, getAllTags, getPublishedPosts, postUrl, readingTime, tagLabel, tagUrl } from "../../lib/blog";
+
+interface Props {
+  /** Show only this topic's posts. */
+  tag?: string;
+}
+
+const { tag } = Astro.props;
+const all = await getPublishedPosts();
+const posts = tag ? all.filter((post) => post.data.tags.includes(tag)) : all;
+const topics = [
+  { label: "All", href: "/blog/", isCurrent: !tag },
+  ...getAllTags(all).map((t) => ({ label: tagLabel(t), href: tagUrl(t), isCurrent: t === tag })),
+];
+---
+
+<section class="pt-[66px]">
+  <div class="flex items-center justify-between">
+    <h1 class="page-title">{tag ? tagLabel(tag) : "Writing"}</h1>
+    <a href="/rss.xml" class="flex min-h-11 items-center gap-[7px] text-[13px] text-ink-faint hover:text-ink">
+      <svg
+        aria-hidden="true"
+        width="13"
+        height="13"
+        viewBox="0 0 14 14"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+      >
+        <path d="M2 2a10 10 0 0 1 10 10M2 6.5A5.5 5.5 0 0 1 7.5 12M2.6 11.5h.01"></path>
+      </svg>
+      RSS
+    </a>
+  </div>
+  <p class="page-note">architecture, and what it really cost</p>
+
+  <!-- Hidden until the script that makes it work has loaded. -->
+  <div
+    data-search
+    hidden
+    class="mt-6 flex h-11 items-center gap-2.5 rounded-[10px] border border-white/10 bg-panel pr-2.5 pl-3.5 focus-within:border-mark [&[hidden]]:hidden"
+  >
+    <svg
+      aria-hidden="true"
+      class="shrink-0 text-ink-faint"
+      width="15"
+      height="15"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    >
+      <circle cx="7" cy="7" r="4.8"></circle>
+      <path d="m10.7 10.7 3.3 3.3"></path>
+    </svg>
+    <label for="post-search" class="sr-only">Search posts</label>
+    <input
+      id="post-search"
+      type="text"
+      placeholder="Search posts"
+      autocomplete="off"
+      class="h-10 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-faint sm:text-[14.5px]"
+    />
+    <kbd
+      aria-hidden="true"
+      class="hidden size-[22px] place-items-center rounded-[5px] border border-white/14 font-mono text-xs text-ink-soft sm:grid"
+      >/</kbd
+    >
+  </div>
+
+  <nav aria-label="Topics" class="mt-1.5 flex flex-wrap gap-x-1.5">
+    {
+      topics.map(({ label, href, isCurrent }) => (
+        <a href={href} aria-current={isCurrent ? "page" : undefined} class="flex min-h-11 items-center">
+          <span class="pill">{label}</span>
+        </a>
+      ))
+    }
+  </nav>
+</section>
+
+<section aria-label="Posts" class="mt-3.5">
+  {
+    posts.map((post) => {
+      const { title, description, pubDate, tags, draft } = post.data;
+      return (
+        <a data-post href={postUrl(post)} class="row block border-t border-line py-5 [&[hidden]]:hidden">
+          <span class="meta flex gap-3.5">
+            <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+            <span>{readingTime(post.body)} min</span>
+            {draft && <span class="text-amber">draft</span>}
+          </span>
+          <h2 class="row-title mt-[5px] text-[17px] leading-[1.4] font-semibold tracking-[-0.015em] text-ink">
+            {title}
+          </h2>
+          <p class="mt-1 text-[14.5px] leading-[1.6] text-pretty text-ink-body">{description}</p>
+          <p class="mt-2 text-[12.5px] text-ink-faint">{tags.map(tagLabel).join(", ")}</p>
+        </a>
+      );
+    })
+  }
+  <div role="status">
+    <p data-no-match hidden class="border-t border-line py-7">
+      No posts match that. Try another word, or go back to All.
+    </p>
+  </div>
+</section>
+
+<script>
+  import "./post-search";
+</script>

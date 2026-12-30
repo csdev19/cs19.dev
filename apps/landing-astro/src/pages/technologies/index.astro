@@ -1,0 +1,59 @@
+---
+import SectionHeading from "../../components/section-heading.astro";
+import TechGroups from "../../features/technologies/tech-groups.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getTechnologies, groupByCategory, hasEvidence } from "../../lib/technologies";
+
+const all = await getTechnologies();
+
+// The rule: a technology appears only if it points at a project, a post or a
+// role. The one exception is a technology the catalog explicitly marks as
+// `context: "exploring"` — and it gets its own block so it is never mistaken
+// for shipped work. A technology with simply no data attached does not appear
+// at all.
+const evidenced = all.filter(hasEvidence);
+const currentStack = evidenced.filter((t) => t.currentStack);
+const alsoWorkedWith = evidenced.filter((t) => !t.currentStack);
+const exploring = all.filter((t) => t.declaredExploring && !hasEvidence(t));
+
+const currentGroups = groupByCategory(currentStack);
+const pastGroups = groupByCategory(alsoWorkedWith);
+---
+
+<Layout
+  title="Technologies | cs19.dev"
+  description="The stack Cristian builds with today — TypeScript, TanStack Start, Cloudflare Workers, Drizzle, Expo — and everything else, each linked to the work behind it."
+  image="/og/technologies.png"
+>
+  <section class="pt-[66px]">
+    <h1 class="page-title">Technologies</h1>
+    <p class="page-note">each one linked to where I used it</p>
+    <p class="mt-5 text-pretty">
+      No levels and no year counts, because neither can be checked. Every entry links to the projects, roles and posts
+      where it was actually used.
+    </p>
+  </section>
+
+  <section class="mt-9">
+    <SectionHeading title="What I would start with today" />
+    <TechGroups groups={currentGroups} />
+  </section>
+
+  {
+    pastGroups.length > 0 && (
+      <section class="mt-9">
+        <SectionHeading title="Also worked with" />
+        <TechGroups groups={pastGroups} />
+      </section>
+    )
+  }
+
+  {
+    exploring.length > 0 && (
+      <section class="mt-9">
+        <SectionHeading title="Exploring, nothing shipped yet" />
+        <p class="mt-3 text-ink-soft">{exploring.map((tech) => tech.name).join(", ")}</p>
+      </section>
+    )
+  }
+</Layout>

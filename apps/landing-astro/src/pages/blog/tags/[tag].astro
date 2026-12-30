@@ -1,0 +1,24 @@
+---
+import PostList from "../../../features/blog/post-list.astro";
+import Layout from "../../../layouts/Layout.astro";
+import { getAllTags, getPublishedPosts, tagLabel } from "../../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return getAllTags(posts).map((tag) => ({
+    params: { tag },
+    props: { count: posts.filter((post) => post.data.tags.includes(tag)).length },
+  }));
+}
+
+const { tag } = Astro.params;
+const { count } = Astro.props;
+---
+
+<Layout
+  title={`${tagLabel(tag)} | Blog | cs19.dev`}
+  description={`Posts about ${tagLabel(tag)} — ${count} ${count === 1 ? "post" : "posts"} on Cristian's blog.`}
+  image="/og/blog.png"
+>
+  <PostList tag={tag} />
+</Layout>

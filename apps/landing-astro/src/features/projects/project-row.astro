@@ -1,0 +1,29 @@
+---
+import { projectUrl, STATUS_LABEL, type Project } from "../../lib/projects";
+import ProjectIcon from "./project-icon.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, slug, tagline, blurb, status, url } = project.data;
+---
+
+<li class="flex items-center gap-3.5 py-2.5">
+  <ProjectIcon slug={slug} size={44} />
+  <div class="min-w-0 flex-1">
+    <div class="flex items-center gap-2">
+      <a class="ln font-semibold" href={projectUrl(project)}>{title}</a>
+      {
+        url && (
+          <a href={url} aria-label={`Open ${new URL(url).hostname}`} class="px-1 text-ink-faint hover:text-ink">
+            ↗
+          </a>
+        )
+      }
+      {status && <span class="meta ml-auto">{STATUS_LABEL[status]}</span>}
+    </div>
+    <p class="mt-px text-sm leading-normal text-ink-soft">{blurb ?? tagline}</p>
+  </div>
+</li>

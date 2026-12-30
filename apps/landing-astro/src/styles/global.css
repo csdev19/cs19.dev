@@ -1,0 +1,333 @@
+@import "@cs19/web-ui/styles.css";
+@plugin "@tailwindcss/typography";
+@source "../../";
+
+/* ── Craft minimalism: near-black page, one narrow column, pink and amber
+   used as ink. Decisions: docs/features/landing-design.md ─────────────── */
+@theme {
+  --color-page: #09090b;
+  --color-panel: #101014;
+  --color-panel-hover: #15151b;
+  --color-well: #0b0b0e;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+
+  --color-ink: #f4f4f5;
+  --color-ink-row: #dcdce2;
+  --color-ink-body: #b8b8c2;
+  --color-ink-soft: #9a9aa6;
+  /* The dimmest text allowed: 5.8:1 on the page color. */
+  --color-ink-faint: #8a8a97;
+
+  --color-mark: #ff338f;
+  --color-mark-soft: #ff7ab5;
+  --color-amber: #f6ae13;
+
+  --font-hand: "Caveat", "Segoe Script", cursive;
+  --font-voice: "Literata", Georgia, serif;
+}
+
+@theme inline {
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-page);
+  }
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink-body);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-mark);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* ── Shared pieces ────────────────────────────────────────────── */
+@layer components {
+  /* A link inside running text. */
+  .ln {
+    text-decoration: underline;
+    text-decoration-color: rgb(255 51 143 / 0.55);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    border-radius: 2px;
+    transition: background-color 0.15s;
+  }
+  .ln:hover {
+    background-color: rgb(255 51 143 / 0.14);
+  }
+
+  /* A whole-row link: hovering anywhere underlines its title. */
+  .row:hover .row-title {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: rgb(255 51 143 / 0.55);
+    text-underline-offset: 4px;
+  }
+
+  .page-title {
+    color: var(--color-ink);
+    font-size: 30px;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .page-note {
+    color: var(--color-mark-soft);
+    font-family: var(--font-hand);
+    font-size: 23px;
+    line-height: 1.3;
+    font-weight: 500;
+  }
+  .meta {
+    color: var(--color-ink-faint);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 11px;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 99px;
+    color: var(--color-ink-soft);
+    font-size: 13px;
+  }
+  a:hover > .pill {
+    color: var(--color-ink);
+  }
+  a[aria-current] > .pill {
+    border-color: rgb(255 51 143 / 0.55);
+    background-color: rgb(255 51 143 / 0.12);
+    color: var(--color-ink);
+  }
+
+  /* Dotted line behind a timeline's markers. */
+  .trail {
+    position: relative;
+  }
+  .trail::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 14px;
+    left: 3px;
+    width: 3px;
+    background: radial-gradient(circle, rgb(255 255 255 / 0.28) 1px, transparent 1.3px) 0 0 / 3px
+      8px;
+  }
+
+  .chevron {
+    transition: transform 0.15s;
+  }
+  details[open] > summary .chevron {
+    transform: rotate(90deg);
+  }
+
+  /* Dotted gutters, only where there is room beside the column. */
+  .edge {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    width: 84px;
+    background-image: radial-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1.2px);
+    background-size: 14px 14px;
+  }
+  .edge-left {
+    left: 0;
+    mask-image: linear-gradient(90deg, #000, transparent);
+  }
+  .edge-right {
+    right: 0;
+    mask-image: linear-gradient(270deg, #000, transparent);
+  }
+  @media (min-width: 1100px) {
+    .edge {
+      display: block;
+    }
+  }
+}
+
+/* ── Long-form text (Tailwind Typography + tokens) ────────────── */
+.prose-craft {
+  --tw-prose-body: var(--color-ink-body);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-ink-body);
+  --tw-prose-links: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-ink-faint);
+  --tw-prose-bullets: var(--color-ink-faint);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: var(--color-ink-row);
+  --tw-prose-quote-borders: var(--color-line-strong);
+  --tw-prose-captions: var(--color-ink-faint);
+  --tw-prose-code: #e4e4ea;
+  --tw-prose-pre-code: var(--color-ink-row);
+  --tw-prose-pre-bg: var(--color-panel);
+  --tw-prose-th-borders: var(--color-line-strong);
+  --tw-prose-td-borders: var(--color-line);
+
+  max-width: none;
+  font-size: 15.5px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.prose-craft :where(p, ul, ol):not(:where([data-voice] *)) {
+  margin-block: 14px;
+}
+.prose-craft :where(h2) {
+  margin: 36px 0 10px;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 24px;
+}
+.prose-craft :where(h3) {
+  margin: 28px 0 8px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  scroll-margin-top: 24px;
+}
+
+.prose-craft :where(a) {
+  font-weight: inherit;
+  text-decoration-color: rgb(255 51 143 / 0.55);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  border-radius: 2px;
+  transition: background-color 0.15s;
+}
+.prose-craft :where(a:hover) {
+  background-color: rgb(255 51 143 / 0.14);
+}
+
+.prose-craft :where(code):not(:where(pre code)) {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.07);
+  font-size: 0.87em;
+  font-weight: 400;
+  overflow-wrap: break-word;
+}
+.prose-craft :where(code):not(:where(pre code))::before,
+.prose-craft :where(code):not(:where(pre code))::after {
+  content: none;
+}
+
+.prose-craft :where(pre) {
+  margin: 20px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Wide tables scroll inside the column instead of widening the page. */
+.prose-craft :where(table) {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-block: 20px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.prose-craft :where(img, video) {
+  width: 100%;
+  height: auto;
+  margin-block: 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+}
+
+/* Shiki's css-variables theme (astro.config.mjs): keywords pink, strings amber. */
+:root {
+  --astro-code-foreground: var(--color-ink-row);
+  --astro-code-background: var(--color-panel);
+  --astro-code-token-comment: var(--color-ink-faint);
+  --astro-code-token-keyword: var(--color-mark-soft);
+  --astro-code-token-string: #f6c257;
+  --astro-code-token-string-expression: #f6c257;
+  --astro-code-token-constant: var(--color-ink);
+  --astro-code-token-function: var(--color-ink);
+  --astro-code-token-parameter: var(--color-ink-row);
+  --astro-code-token-punctuation: var(--color-ink-soft);
+  --astro-code-token-link: var(--color-mark-soft);
+}
+
+/* The author's own words in a post (docs/adr/0002). The rest of the post is
+   AI-drafted and reviewed; these blocks are quoted from the post's human.md. */
+.prose-craft [data-voice="human"] {
+  margin-block: 28px;
+  padding: 14px 20px 16px;
+  border-left: 2px solid var(--color-mark);
+  background: rgb(255 51 143 / 0.055);
+  color: var(--color-ink-row);
+  font-family: var(--font-voice);
+  font-size: 16px;
+}
+.prose-craft [data-voice="human"]::before {
+  content: "Written by Cristian";
+  display: block;
+  color: var(--color-mark-soft);
+  font-family: var(--font-hand);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.prose-craft [data-voice="human"] > * {
+  margin-block: 4px 0;
+}
+.prose-craft [data-voice="human"] > * + * {
+  margin-top: 12px;
+}
+
+/* Mermaid diagrams rendered by features/blog/mermaid-client.ts */
+.mermaid-diagram {
+  display: flex;
+  justify-content: safe center;
+  margin: 24px 0;
+  overflow-x: auto;
+}
+.mermaid-diagram svg {
+  flex: none;
+}
+/* Wider than the text column where the screen has room, clear of the gutters. */
+@media (min-width: 1100px) {
+  .mermaid-diagram {
+    margin-inline: calc(50% - min(50vw - 108px, 560px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+  }
+}

@@ -1,0 +1,43 @@
+name: Release Please
+
+# Maintains one rolling "release PR" for the whole repo (a single version line:
+# landing-astro and packages/* share a closure, see docs/features/releases.md). Merging
+# it bumps the root package.json, writes CHANGELOG.md, creates the tag `vX.Y.Z`
+# and a GitHub Release — and that tag triggers release-landing.yml.
+#
+# Token note: the tag MUST be created by a non-default token, otherwise the
+# `on: push: tags` workflow won't fire (GitHub suppresses events raised by the
+# default GITHUB_TOKEN). RELEASE_PLEASE_TOKEN is a fine-grained PAT with
+# Contents + Pull requests read/write on this repo.
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  # Never cancel a half-finished release cut — queue instead.
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release Please
+    # Off until this repository owns production. See docs/features/releases.md.
+    if: vars.RELEASES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    # RELEASE_PLEASE_TOKEN lives in the `production` environment, with the other
+    # secrets. A job only sees an environment's secrets when it declares that
+    # environment; do NOT add required reviewers to `production`, or this job
+    # (and every deploy) would wait for approval.
+    environment: production
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

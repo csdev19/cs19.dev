@@ -1,0 +1,64 @@
+---
+import SectionHeading from "../../components/section-heading.astro";
+import Layout from "../../layouts/Layout.astro";
+import { contextBadge, getTechnologies, hasEvidence } from "../../lib/technologies";
+import type { EvidenceRef } from "../../lib/technologies";
+
+// Only technologies that have something to point at get a page. Everything
+// else would be a page saying "trust me".
+export async function getStaticPaths() {
+  const technologies = await getTechnologies();
+  return technologies
+    .filter(hasEvidence)
+    .map((tech) => ({ params: { id: tech.id }, props: { tech } }));
+}
+
+const { tech } = Astro.props;
+
+const sections: { title: string; items: EvidenceRef[] }[] = [
+  { title: "Projects", items: tech.projects },
+  { title: "Roles", items: tech.roles },
+  { title: "Posts", items: tech.posts },
+].filter((section) => section.items.length > 0);
+
+const description = tech.description
+  ? tech.description.slice(0, 155)
+  : `Where Cristian has used ${tech.name}: projects, roles and posts.`;
+---
+
+<Layout title={`${tech.name} | cs19.dev`} description={description}>
+  <article>
+    <header class="pt-[54px]">
+      <a href="/technologies/" class="inline-flex min-h-11 items-center text-[13.5px] text-ink-soft hover:text-ink"
+        >← All technologies</a
+      >
+      <h1 class="page-title mt-1.5">{tech.name}</h1>
+      <p class="meta mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
+        <span>{contextBadge(tech)}</span>
+        {tech.currentStack && <span>current stack</span>}
+      </p>
+      {tech.description && <p class="mt-5 text-pretty">{tech.description}</p>}
+    </header>
+
+    {
+      sections.map((section) => (
+        <section class="mt-9">
+          <SectionHeading title={section.title} />
+          <ul class="mt-1.5">
+            {section.items.map(({ href, label, detail }) => {
+              const Row = href ? "a" : "div";
+              return (
+                <li>
+                  <Row href={href} class:list={["flex items-baseline justify-between gap-5 py-2.5", href && "row"]}>
+                    <span class="row-title text-ink-row">{label}</span>
+                    {detail && <span class="meta shrink-0">{detail}</span>}
+                  </Row>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+  </article>
+</Layout>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#000e1f"/>
+      <stop offset="1" stop-color="#001a3d"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff338f"/>
+      <stop offset="1" stop-color="#f6ae13"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ff9c00"/>
+    </marker>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="8" fill="url(#brand)"/>
+
+  <!-- project repos (left) -->
+  <g font-family="Poppins, Lato, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#f2f2f7">
+    <g>
+      <rect x="90" y="110" width="250" height="70" rx="14" fill="#001226" stroke="#e91e63" stroke-width="2"/>
+      <text x="215" y="153" text-anchor="middle">rakoi-monorepo</text>
+    </g>
+    <g>
+      <rect x="90" y="215" width="250" height="70" rx="14" fill="#001226" stroke="#e91e63" stroke-width="2"/>
+      <text x="215" y="258" text-anchor="middle">ripuy-monorepo</text>
+    </g>
+    <g>
+      <rect x="90" y="320" width="250" height="70" rx="14" fill="#001226" stroke="#e91e63" stroke-width="2"/>
+      <text x="215" y="363" text-anchor="middle">rikuchiy-monorepo</text>
+    </g>
+    <g>
+      <rect x="90" y="425" width="250" height="70" rx="14" fill="#001226" stroke="#e91e63" stroke-width="2"/>
+      <text x="215" y="468" text-anchor="middle">cs19.dev</text>
+    </g>
+    <text x="215" y="545" text-anchor="middle" font-size="18" font-weight="400" fill="#b6b6b6">CLAUDE.md → links to the hub</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#ff9c00" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M340 145 C 520 145, 560 300, 700 300"/>
+    <path d="M340 250 C 520 250, 560 300, 700 300"/>
+    <path d="M340 355 C 520 355, 560 300, 700 300"/>
+    <path d="M340 460 C 520 460, 560 300, 700 300"/>
+  </g>
+
+  <!-- hub (right) -->
+  <g filter="url(#glow)">
+    <rect x="705" y="205" width="400" height="190" rx="24" fill="#001226" stroke="url(#brand)" stroke-width="4"/>
+  </g>
+  <g font-family="Poppins, Lato, Helvetica, Arial, sans-serif" fill="#f2f2f7" text-anchor="middle">
+    <text x="905" y="270" font-size="34" font-weight="700">general-knowledge</text>
+    <text x="905" y="308" font-size="18" fill="#b6b6b6">github.com/csdev19/general-knowledge</text>
+    <text x="905" y="352" font-size="18" fill="#f6ae13">architecture · stacks · conventions</text>
+  </g>
+
+  <!-- caption -->
+  <text x="600" y="600" text-anchor="middle" font-family="Poppins, Lato, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#f2f2f7">One repo every project reads from</text>
+</svg>

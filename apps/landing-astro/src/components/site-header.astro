@@ -1,0 +1,44 @@
+---
+import Logo from "./logo.astro";
+
+const NAV = [
+  { href: "/", label: "Home" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/experience/", label: "Experience" },
+];
+
+const path = Astro.url.pathname;
+
+/** "page" for the page itself, "true" for anything below it. */
+function current(href: string): "page" | "true" | undefined {
+  if (path === href || `${path}/` === href) return "page";
+  return href !== "/" && path.startsWith(href) ? "true" : undefined;
+}
+---
+
+<header class="flex flex-wrap items-center justify-between gap-x-5 pt-4 text-[13.5px]">
+  <div class="flex items-center gap-[9px]">
+    <a href="/" aria-label="cs19 home" class="grid h-11 w-[34px] place-items-center justify-items-start">
+      <Logo size={26} />
+    </a>
+    <span class="size-1.5 rounded-full bg-mark"></span>
+    <span>Lima · UTC−5</span>
+  </div>
+  <nav aria-label="Main" class="flex gap-5">
+    {
+      NAV.map(({ href, label }) => {
+        const state = current(href);
+        return (
+          <a
+            href={href}
+            aria-current={state}
+            class:list={["flex min-h-11 items-center", state ? "text-ink" : "text-ink-body hover:text-ink"]}
+          >
+            <span class:list={["border-b-[1.5px] py-[3px]", state ? "border-mark" : "border-transparent"]}>{label}</span>
+          </a>
+        );
+      })
+    }
+  </nav>
+</header>

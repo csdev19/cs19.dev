@@ -1,0 +1,5 @@
+# https://cs19.dev
+User-agent: *
+Allow: /
+
+Sitemap: https://cs19.dev/sitemap-index.xml

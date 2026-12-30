@@ -1,0 +1,915 @@
+{
+  "technologies": [
+    {
+      "tech_id": "lang-ts",
+      "name": "TypeScript",
+      "category": "languages",
+      "years": "8+",
+      "proficiency": "expert",
+      "used_at": ["superformula-mgm", "niway", "pamer", "cedhinfo", "smiledu"],
+      "description": "Primary language. Type-safe development across frontend, backend, and mobile. Used for React, Next.js, NestJS, React Native, and serverless applications.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "lang-js",
+      "name": "JavaScript",
+      "category": "languages",
+      "years": "8+",
+      "proficiency": "expert",
+      "used_at": ["superformula-mgm", "niway", "gnp", "pamer", "cedhinfo", "smiledu"],
+      "description": "Foundation language. ES6+, async patterns, DOM manipulation, Node.js runtime."
+    },
+    {
+      "tech_id": "lang-python",
+      "name": "Python",
+      "category": "languages",
+      "years": "2+",
+      "proficiency": "proficient",
+      "used_at": ["freelance-bank"],
+      "description": "Used for Django backend development. Led migration from Python/Django to Node.js/NestJS for a major Peruvian bank."
+    },
+    {
+      "tech_id": "lang-go",
+      "name": "Go",
+      "category": "languages",
+      "years": "2+",
+      "proficiency": "intermediate",
+      "used_at": ["niway-2ulaundry", "niway-globaltask", "gnp"],
+      "description": "Maintained and updated Go microservices using Gin framework across three different production codebases."
+    },
+    {
+      "tech_id": "lang-rust",
+      "name": "Rust",
+      "category": "languages",
+      "used_at": [],
+      "description": "Systems code for desktop apps: process inspection and signalling behind a Tauri app.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "lang-sql",
+      "name": "SQL",
+      "category": "languages",
+      "years": "6+",
+      "proficiency": "advanced",
+      "used_at": ["niway-globaltask", "smiledu", "pamer", "freelance-bank"],
+      "description": "PostgreSQL, MySQL, SQL Server. Schema design, migrations, query optimization, multi-tenant data architecture.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "lang-html",
+      "name": "HTML",
+      "category": "languages",
+      "years": "8+",
+      "proficiency": "expert",
+      "used_at": [],
+      "description": "Semantic HTML, accessibility-first markup, SEO optimization."
+    },
+    {
+      "tech_id": "lang-css",
+      "name": "CSS",
+      "category": "languages",
+      "years": "8+",
+      "proficiency": "expert",
+      "used_at": [],
+      "description": "CSS3, animations, responsive design, CSS-in-JS, CSS Modules, Sass."
+    },
+    {
+      "tech_id": "fe-react",
+      "name": "React",
+      "category": "frontend_frameworks",
+      "years": "5+",
+      "proficiency": "expert",
+      "used_at": ["superformula-mgm", "pamer", "niway-gettrx", "niway-2ulaundry"],
+      "description": "Component architecture, hooks, context, performance optimization, server components. Core frontend framework.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "fe-nextjs",
+      "name": "Next.js",
+      "category": "frontend_frameworks",
+      "years": "4+",
+      "proficiency": "expert",
+      "used_at": ["superformula-mgm", "pamer"],
+      "description": "App Router, SSR, SSG, ISR, API routes, middleware. Micro-frontend platform at MGM, zero-to-one SaaS at Pamer."
+    },
+    {
+      "tech_id": "fe-react-native",
+      "name": "React Native",
+      "category": "frontend_frameworks",
+      "years": "3+",
+      "proficiency": "advanced",
+      "used_at": ["niway-2ulaundry", "superformula-mgm"],
+      "description": "Consumer and driver apps at 2ULaundry. RN module refactoring at MGM. Full production mobile across Android/iOS.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "fe-angular",
+      "name": "Angular",
+      "category": "frontend_frameworks",
+      "years": "4+",
+      "proficiency": "advanced",
+      "used_at": ["niway-globaltask", "smiledu"],
+      "description": "Migration of 1,000+ components (v7->v10) at Globaltask. School management system at Smiledu. Angular Material, RxJS."
+    },
+    {
+      "tech_id": "fe-vue",
+      "name": "Vue",
+      "category": "frontend_frameworks",
+      "years": "1",
+      "proficiency": "intermediate",
+      "used_at": ["cedhinfo"],
+      "description": "E-learning platform development."
+    },
+    {
+      "tech_id": "fe-expo",
+      "name": "Expo",
+      "category": "frontend_frameworks",
+      "years": "2+",
+      "proficiency": "advanced",
+      "used_at": ["niway-2ulaundry"],
+      "description": "EAS Builds, multi-platform mobile deployment, push notifications (FCM).",
+      "current_stack": true
+    },
+    {
+      "tech_id": "fe-astro",
+      "name": "Astro",
+      "category": "frontend_frameworks",
+      "years": "2+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "SSG/SSR framework. Worked alongside official Astro maintainer.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "fe-electron",
+      "name": "Electron",
+      "category": "frontend_frameworks",
+      "years": "1",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Desktop application development.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "fe-tauri",
+      "name": "Tauri",
+      "category": "frontend_frameworks",
+      "used_at": [],
+      "description": "Desktop apps with a Rust core and a web renderer.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "state-zustand",
+      "name": "Zustand",
+      "category": "state_management",
+      "years": "3-4",
+      "proficiency": "advanced",
+      "used_at": [],
+      "description": "Lightweight state management for React. Primary choice for new projects.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "state-redux",
+      "name": "Redux",
+      "category": "state_management",
+      "years": "3+",
+      "proficiency": "advanced",
+      "used_at": ["smiledu", "niway-globaltask"],
+      "description": "Redux + RxJS at Smiledu. Used in Angular and React contexts."
+    },
+    {
+      "tech_id": "state-mobx",
+      "name": "MobX",
+      "category": "state_management",
+      "years": "1+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Observable-based state management."
+    },
+    {
+      "tech_id": "state-tanstack-query",
+      "name": "TanStack Query",
+      "category": "state_management",
+      "years": "1+",
+      "proficiency": "advanced",
+      "used_at": ["superformula-mgm"],
+      "description": "Replaced legacy fetch logic, reduced redundant API calls by ~30%, improved caching and reactivity.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "state-tanstack-router",
+      "name": "TanStack Router",
+      "category": "state_management",
+      "years": "1+",
+      "proficiency": "advanced",
+      "used_at": ["superformula-mgm"],
+      "description": "Type-safe routing, modernized navigation layer.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "style-tailwind",
+      "name": "Tailwind CSS",
+      "category": "styling",
+      "years": "3+",
+      "proficiency": "expert",
+      "used_at": ["pamer", "superformula-mgm"],
+      "description": "Utility-first CSS. Primary styling approach for new projects.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "style-styled-components",
+      "name": "Styled Components",
+      "category": "styling",
+      "years": "2+",
+      "proficiency": "advanced",
+      "used_at": ["superformula-mgm"],
+      "description": "Enterprise Design System at MGM. CSS-in-JS with theming."
+    },
+    {
+      "tech_id": "style-radix",
+      "name": "Radix UI",
+      "category": "styling",
+      "years": "2+",
+      "proficiency": "advanced",
+      "used_at": ["superformula-mgm"],
+      "description": "Composable, accessible component primitives. Used via shadcn/ui as go-to component foundation.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "style-storybook",
+      "name": "Storybook",
+      "category": "styling",
+      "years": "4+",
+      "proficiency": "advanced",
+      "used_at": ["superformula-mgm", "niway-globaltask"],
+      "description": "Component documentation, visual testing, design system development."
+    },
+    {
+      "tech_id": "style-framer-motion",
+      "name": "Framer Motion",
+      "category": "styling",
+      "years": "1+",
+      "proficiency": "advanced",
+      "used_at": ["superformula-mgm"],
+      "description": "UI animations and transitions. 1+ year of production use at MGM."
+    },
+    {
+      "tech_id": "style-sass",
+      "name": "Sass",
+      "category": "styling",
+      "years": "3+",
+      "proficiency": "advanced",
+      "used_at": ["smiledu", "cedhinfo"],
+      "description": "CSS preprocessing in older projects."
+    },
+    {
+      "tech_id": "style-angular-material",
+      "name": "Angular Material",
+      "category": "styling",
+      "years": "2+",
+      "proficiency": "advanced",
+      "used_at": ["smiledu"],
+      "description": "Material Design component library for Angular."
+    },
+    {
+      "tech_id": "style-css-modules",
+      "name": "CSS Modules",
+      "category": "styling",
+      "years": "2+",
+      "proficiency": "advanced",
+      "used_at": [],
+      "description": "Scoped CSS for component isolation."
+    },
+    {
+      "tech_id": "be-nodejs",
+      "name": "Node.js",
+      "category": "backend",
+      "years": "5+",
+      "proficiency": "expert",
+      "used_at": ["niway-gettrx", "pamer", "cedhinfo", "smiledu", "freelance-bank"],
+      "description": "Primary backend runtime.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "be-nestjs",
+      "name": "NestJS",
+      "category": "backend",
+      "years": "5",
+      "proficiency": "expert",
+      "used_at": ["niway-globaltask", "pamer", "freelance-bank"],
+      "description": "Multi-tenant systems, microservices, monorepo backend. Led Django->NestJS migration for bank."
+    },
+    {
+      "tech_id": "be-express",
+      "name": "Express",
+      "category": "backend",
+      "years": "4+",
+      "proficiency": "advanced",
+      "used_at": ["smiledu", "cedhinfo"],
+      "description": "REST API development, middleware patterns."
+    },
+    {
+      "tech_id": "be-hono",
+      "name": "Hono",
+      "category": "backend",
+      "years": "1+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Edge-native API framework on Cloudflare Workers.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "be-django",
+      "name": "Django",
+      "category": "backend",
+      "years": "2",
+      "proficiency": "proficient",
+      "used_at": ["freelance-bank"],
+      "description": "Maintained before leading migration to NestJS."
+    },
+    {
+      "tech_id": "be-gin",
+      "name": "Gin (Go)",
+      "category": "backend",
+      "years": "2+",
+      "proficiency": "intermediate",
+      "used_at": ["niway-2ulaundry", "niway-globaltask", "gnp"],
+      "description": "Go HTTP framework. Maintained and updated microservices across 3 companies."
+    },
+    {
+      "tech_id": "db-postgresql",
+      "name": "PostgreSQL",
+      "category": "databases",
+      "years": "6+",
+      "proficiency": "advanced",
+      "used_at": ["niway-globaltask", "smiledu", "freelance-bank", "pamer"],
+      "description": "Multi-tenant schemas, migrations, query optimization. Primary SQL database.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "db-mysql",
+      "name": "MySQL",
+      "category": "databases",
+      "years": "3+",
+      "proficiency": "advanced",
+      "used_at": ["pamer", "superformula-mgm"],
+      "description": "Used with NestJS at Pamer."
+    },
+    {
+      "tech_id": "db-sqlserver",
+      "name": "SQL Server",
+      "category": "databases",
+      "years": "2+",
+      "proficiency": "intermediate",
+      "used_at": ["niway-globaltask"],
+      "description": "Enterprise database in fintech context."
+    },
+    {
+      "tech_id": "db-mongodb",
+      "name": "MongoDB",
+      "category": "databases",
+      "years": "2+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "NoSQL document database. MongoDB University certified."
+    },
+    {
+      "tech_id": "db-redis",
+      "name": "Redis",
+      "category": "databases",
+      "years": "6",
+      "proficiency": "advanced",
+      "used_at": [],
+      "description": "Caching, sessions, queues. Long-running production experience."
+    },
+    {
+      "tech_id": "db-supabase",
+      "name": "Supabase",
+      "category": "databases",
+      "years": "2+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "PostgreSQL-based BaaS. Auth, real-time, storage."
+    },
+    {
+      "tech_id": "db-firebase",
+      "name": "Firebase",
+      "category": "databases",
+      "years": "3+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Authentication, Firestore, real-time database."
+    },
+    {
+      "tech_id": "db-convex",
+      "name": "Convex",
+      "category": "databases",
+      "years": "1+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Real-time reactive backend-as-a-service. Subscriptions.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "cloud-aws",
+      "name": "AWS",
+      "category": "cloud",
+      "years": "6",
+      "proficiency": "advanced",
+      "used_at": ["pamer", "smiledu", "superformula-mgm"],
+      "description": "CDK, App Runner, RDS, S3, Lambda, API Gateway, CloudWatch, CodeDeploy, ECR, Beanstalk. Built full AWS infrastructure from scratch at Pamer."
+    },
+    {
+      "tech_id": "cloud-azure",
+      "name": "Azure",
+      "category": "cloud",
+      "years": "3",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Cloud services in enterprise contexts."
+    },
+    {
+      "tech_id": "cloud-serverless",
+      "name": "Serverless",
+      "category": "cloud",
+      "years": "4+",
+      "proficiency": "advanced",
+      "used_at": ["smiledu"],
+      "description": "Lambda + API Gateway serverless backend."
+    },
+    {
+      "tech_id": "cloud-flyio",
+      "name": "fly.io",
+      "category": "cloud",
+      "years": "1+",
+      "proficiency": "intermediate",
+      "used_at": ["empat-speech"],
+      "description": "WebSocket deployment, real-time streaming infrastructure."
+    },
+    {
+      "tech_id": "cloud-cloudflare",
+      "name": "Cloudflare Workers",
+      "category": "cloud",
+      "years": "2+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Edge computing, Workers runtime.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "cloud-heroku",
+      "name": "Heroku",
+      "category": "cloud",
+      "years": "1",
+      "proficiency": "intermediate",
+      "used_at": ["cedhinfo"],
+      "description": "Halved server costs via IBM->Heroku migration."
+    },
+    {
+      "tech_id": "cloud-docker",
+      "name": "Docker",
+      "category": "cloud",
+      "years": "4+",
+      "proficiency": "advanced",
+      "used_at": [],
+      "description": "Containerization for development and deployment."
+    },
+    {
+      "tech_id": "cicd-github-actions",
+      "name": "GitHub Actions",
+      "category": "cicd",
+      "years": "4+",
+      "proficiency": "advanced",
+      "used_at": ["pamer", "superformula-mgm"],
+      "description": "Primary CI/CD tool. Automated testing, builds, deployments.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "cicd-gitlab",
+      "name": "GitLab CI/CD",
+      "category": "cicd",
+      "years": "2+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Pipeline configuration for enterprise projects."
+    },
+    {
+      "tech_id": "cicd-turborepo",
+      "name": "Turborepo",
+      "category": "cicd",
+      "years": "2+",
+      "proficiency": "advanced",
+      "used_at": ["niway-globaltask", "superformula-mgm"],
+      "description": "Monorepo build orchestration, caching, task pipelines.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "cicd-eas",
+      "name": "EAS Builds",
+      "category": "cicd",
+      "years": "1+",
+      "proficiency": "advanced",
+      "used_at": ["niway-2ulaundry"],
+      "description": "Expo Application Services for mobile build/deploy.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "test-jest",
+      "name": "Jest",
+      "category": "testing",
+      "years": "4+",
+      "proficiency": "advanced",
+      "used_at": ["superformula-mgm", "pamer"],
+      "description": "Unit and integration testing."
+    },
+    {
+      "tech_id": "test-cypress",
+      "name": "Cypress",
+      "category": "testing",
+      "years": "4+",
+      "proficiency": "advanced",
+      "used_at": ["superformula-mgm", "pamer"],
+      "description": "E2E testing, component testing."
+    },
+    {
+      "tech_id": "test-playwright",
+      "name": "Playwright",
+      "category": "testing",
+      "years": "2+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Browser automation and E2E testing.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "test-selenium",
+      "name": "Selenium",
+      "category": "testing",
+      "years": "3+",
+      "proficiency": "intermediate",
+      "used_at": ["gnp"],
+      "description": "Large-scale web scraping automation."
+    },
+    {
+      "tech_id": "rt-websockets",
+      "name": "WebSockets",
+      "category": "realtime",
+      "years": "3+",
+      "proficiency": "advanced",
+      "used_at": ["empat-speech"],
+      "description": "Real-time data streaming on fly.io for interactive games and video calls."
+    },
+    {
+      "tech_id": "rt-pusher",
+      "name": "Pusher",
+      "category": "realtime",
+      "years": "3+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Real-time event broadcasting."
+    },
+    {
+      "tech_id": "rt-bullmq",
+      "name": "BullMQ",
+      "category": "realtime",
+      "years": "2+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Redis-based job queue processing."
+    },
+    {
+      "tech_id": "rt-rabbitmq",
+      "name": "RabbitMQ",
+      "category": "realtime",
+      "years": "4+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Message broker for async processing."
+    },
+    {
+      "tech_id": "ai-openai",
+      "name": "OpenAI API",
+      "category": "ai",
+      "years": "2+",
+      "proficiency": "advanced",
+      "used_at": [],
+      "description": "Prompt engineering, structured outputs, content generation, summarization, classification."
+    },
+    {
+      "tech_id": "ai-anthropic",
+      "name": "Anthropic API",
+      "category": "ai",
+      "years": "1+",
+      "proficiency": "advanced",
+      "used_at": [],
+      "description": "Multi-model orchestration, prompt engineering."
+    },
+    {
+      "tech_id": "ai-tools",
+      "name": "AI Dev Tools",
+      "category": "ai",
+      "years": "2+",
+      "proficiency": "advanced",
+      "used_at": [],
+      "description": "Claude Code, Cursor — primary daily workflow tools."
+    },
+    {
+      "tech_id": "api-graphql",
+      "name": "GraphQL",
+      "category": "apis",
+      "years": "2+",
+      "proficiency": "intermediate",
+      "used_at": ["superformula-mgm"],
+      "description": "Data querying for micro-frontend platform."
+    },
+    {
+      "tech_id": "api-rest",
+      "name": "REST",
+      "category": "apis",
+      "years": "8+",
+      "proficiency": "expert",
+      "used_at": [],
+      "description": "Primary API architecture pattern across career."
+    },
+    {
+      "tech_id": "api-stripe",
+      "name": "Stripe",
+      "category": "apis",
+      "years": "3+",
+      "proficiency": "advanced",
+      "used_at": ["niway-gettrx"],
+      "description": "Payment processing, webhooks, facilitation platform."
+    },
+    {
+      "tech_id": "api-google-sheets",
+      "name": "Google Sheets API",
+      "category": "apis",
+      "years": "2+",
+      "proficiency": "advanced",
+      "used_at": ["gnp", "smiledu", "cedhinfo"],
+      "description": "Data export, reporting pipelines, automation."
+    },
+    {
+      "tech_id": "api-fcm",
+      "name": "FCM / Push Notifications",
+      "category": "apis",
+      "years": "4+",
+      "proficiency": "intermediate",
+      "used_at": ["niway-2ulaundry"],
+      "description": "Mobile push notifications for consumer and driver apps."
+    },
+    {
+      "tech_id": "api-resend",
+      "name": "Resend",
+      "category": "apis",
+      "years": "1+",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Transactional email delivery."
+    },
+    {
+      "tech_id": "api-cloudflare-email",
+      "name": "Cloudflare Email",
+      "category": "apis",
+      "years": "<1",
+      "proficiency": "intermediate",
+      "used_at": [],
+      "description": "Email routing and handling."
+    },
+    {
+      "tech_id": "pattern-microfrontend",
+      "name": "Micro-frontend Architecture",
+      "category": "patterns",
+      "years": null,
+      "proficiency": "advanced",
+      "used_at": ["superformula-mgm"],
+      "description": "Large-scale implementation at MGM/Superformula."
+    },
+    {
+      "tech_id": "pattern-monorepo",
+      "name": "Monorepo (Turborepo)",
+      "category": "patterns",
+      "years": null,
+      "proficiency": "advanced",
+      "used_at": ["niway-globaltask", "superformula-mgm"],
+      "description": "Multi-package repos at Globaltask, MGM.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "pattern-strangler",
+      "name": "Strangler Pattern",
+      "category": "patterns",
+      "years": null,
+      "proficiency": "advanced",
+      "used_at": ["niway-globaltask"],
+      "description": "Angular v7->v10 migration of 1,000+ components."
+    },
+    {
+      "tech_id": "pattern-multi-tenant",
+      "name": "Multi-tenant Architecture",
+      "category": "patterns",
+      "years": null,
+      "proficiency": "advanced",
+      "used_at": ["niway-globaltask"],
+      "description": "NestJS + PostgreSQL at Globaltask."
+    },
+    {
+      "tech_id": "pattern-zero-to-one",
+      "name": "Zero-to-one Product Build",
+      "category": "patterns",
+      "years": null,
+      "proficiency": "advanced",
+      "used_at": ["pamer"],
+      "description": "Full product ownership at Pamer."
+    },
+    {
+      "tech_id": "pattern-feature-flags",
+      "name": "Feature Flags",
+      "category": "patterns",
+      "years": null,
+      "proficiency": "advanced",
+      "used_at": ["superformula-mgm"],
+      "description": "Stable rollouts at Superformula/MGM."
+    },
+    {
+      "tech_id": "pattern-atomic-design",
+      "name": "Atomic Design",
+      "category": "patterns",
+      "years": null,
+      "proficiency": "advanced",
+      "used_at": ["niway-globaltask"],
+      "description": "Component architecture at Niway/Globaltask."
+    },
+    {
+      "tech_id": "tool-canvas-dnd",
+      "name": "Canvas / Drag-and-Drop",
+      "category": "patterns",
+      "years": null,
+      "proficiency": "advanced",
+      "used_at": ["gnp", "superformula-mgm"],
+      "description": "Node-based editor at GNP, DnD at MGM."
+    },
+    {
+      "tech_id": "fe-tanstack-start",
+      "name": "TanStack Start",
+      "category": "frontend_frameworks",
+      "used_at": [],
+      "description": "Full-stack React framework with SSR and server functions. The default web framework across every current Niway product, deployed on Cloudflare Workers.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "state-tanstack-form",
+      "name": "TanStack Form",
+      "category": "state_management",
+      "used_at": [],
+      "description": "Headless, type-safe form state with Zod schemas shared between client and server.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "be-bun",
+      "name": "Bun",
+      "category": "backend",
+      "used_at": [],
+      "description": "Runtime, package manager and test runner. Workspace manager for every current monorepo.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "be-elysia",
+      "name": "Elysia",
+      "category": "backend",
+      "used_at": [],
+      "description": "TypeScript HTTP framework with end-to-end types via Eden. Used for the Tapuy API.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "be-better-auth",
+      "name": "Better Auth",
+      "category": "backend",
+      "used_at": [],
+      "description": "Self-hosted authentication — sessions, OAuth, and first-class Expo and Electron clients.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "api-orpc",
+      "name": "oRPC",
+      "category": "apis",
+      "used_at": [],
+      "description": "Contract-first, end-to-end typed RPC with OpenAPI output and a TanStack Query adapter. The API layer of choice across current products.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "db-drizzle",
+      "name": "Drizzle ORM",
+      "category": "databases",
+      "used_at": [],
+      "description": "TypeScript-first schema, migrations and queries against serverless Postgres.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "db-neon",
+      "name": "Neon Postgres",
+      "category": "databases",
+      "used_at": [],
+      "description": "Serverless Postgres over HTTP — the database behind the current products, paired with Drizzle.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "style-shadcn",
+      "name": "shadcn/ui",
+      "category": "styling",
+      "used_at": [],
+      "description": "Copy-in component layer over Base UI / Radix primitives with CVA variants and Tailwind.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "style-stylex",
+      "name": "StyleX",
+      "category": "styling",
+      "used_at": [],
+      "description": "Compile-time atomic CSS-in-JS with typed tokens. Being adopted in Kaipu to share one token source between the Electron desktop app and the TanStack Start web app."
+    },
+    {
+      "tech_id": "test-vitest",
+      "name": "Vitest",
+      "category": "testing",
+      "used_at": [],
+      "description": "Unit and integration tests across monorepo packages.",
+      "current_stack": true
+    },
+    {
+      "tech_id": "ai-whisper",
+      "name": "Whisper",
+      "category": "ai",
+      "used_at": [],
+      "description": "Local speech-to-text for transcription pipelines, run on-device rather than through an API."
+    },
+    {
+      "tech_id": "api-google-maps",
+      "name": "Google Maps Platform",
+      "category": "apis",
+      "used_at": [],
+      "description": "Maps, places and geocoding for itinerary planning."
+    },
+    {
+      "tech_id": "be-clerk",
+      "name": "Clerk",
+      "category": "backend",
+      "used_at": [],
+      "description": "Hosted authentication and user management, dropped into a client project instead of self-hosting the auth layer."
+    }
+  ],
+  "categories": [
+    {
+      "id": "languages",
+      "title": "Languages"
+    },
+    {
+      "id": "frontend_frameworks",
+      "title": "Frontend Frameworks & Libraries"
+    },
+    {
+      "id": "state_management",
+      "title": "State Management & Data Fetching"
+    },
+    {
+      "id": "styling",
+      "title": "Styling & Design Systems"
+    },
+    {
+      "id": "backend",
+      "title": "Backend Frameworks & Runtime"
+    },
+    {
+      "id": "databases",
+      "title": "Databases"
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud & Infrastructure"
+    },
+    {
+      "id": "cicd",
+      "title": "CI/CD & DevOps"
+    },
+    {
+      "id": "testing",
+      "title": "Testing"
+    },
+    {
+      "id": "realtime",
+      "title": "Real-time & Messaging"
+    },
+    {
+      "id": "ai",
+      "title": "AI & LLM"
+    },
+    {
+      "id": "apis",
+      "title": "APIs & Integrations"
+    },
+    {
+      "id": "patterns",
+      "title": "Patterns & Architecture"
+    }
+  ]
+}
