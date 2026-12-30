@@ -4,7 +4,7 @@ description: "Stop agents burning thousands of tokens hand-coding HTML and SVG. 
 slug: "introducing-tk2"
 pubDate: 2026-12-14
 heroImage: "./cover.png"
-heroAlt: "Diagram: 20 lines of YAML compiled by tk2 with Pele, Bun and TypeScript 7 into HTML or SVG locally in under 50 ms"
+heroAlt: "Diagram: 20 lines of YAML compiled by tk2 with Pele, Bun and TypeScript 7 into HTML or SVG locally in under 100 ms"
 tags: ["architecture", "agents", "pele", "bun", "typescript"]
 draft: false
 ---
@@ -12,11 +12,9 @@ draft: false
 Every time an AI coding agent needs to explain a distributed flow, sketch a quick UI wireframe, mark a change on a screenshot, or present an architecture decision with trade-offs, it faces an awkward choice:
 
 1. Dump a wall of Markdown: dense paragraphs and brittle ASCII boxes that force the human to reconstruct the layout or topology in their head.
-2. Hand-code HTML and SVG: hundreds of lines of inline styles, broken dark-mode colors, clipped SVG coordinates, and 3,000+ wasted output tokens on layout boilerplate.
+2. Hand-code HTML and SVG: hundreds of lines of inline styles, broken dark-mode colors, clipped SVG coordinates, and thousands of output tokens spent on layout boilerplate.
 
 I built **tk2** (from Southern Quechua _Tiktu_, drawing: creativity and simplicity) to eliminate that false choice.
-
-> Real output compiled by `@tk2/core` + `pele` from the 8-line YAML spec below. [Edit in Playground →](https://tk2.niway.dev/playground?block=diagram)
 
 ## 20 lines of YAML, not 400 lines of HTML
 
@@ -34,13 +32,15 @@ blocks:
 EOF
 ```
 
-In under 50 milliseconds, `tk2` compiles a self-contained HTML artifact (or standalone SVG) and prints a single deterministic JSON line:
+In under 100 milliseconds, `tk2` compiles a self-contained HTML artifact (or standalone SVG) and prints a single deterministic JSON line:
 
 ```json
 {"schema":"tk2.render-result/1","path":"/tmp/tk2-a1b2c3.html","blocks":1,"diagrams":1,"bytes":9412}
 ```
 
-The agent passes that path to its host viewer (T3 Code, Cursor, Claude, Gemini, Codex, or a browser tab) and spends **~85–90% fewer tokens** while producing consistent, accessible visuals every time.
+You can [edit a diagram like this one in the Playground](https://tk2.niway.dev/playground?block=diagram).
+
+The agent passes that path to its host viewer (T3 Code, Cursor, Claude, Gemini, Codex, or a browser tab) instead of writing the HTML itself. In [the tk2 benchmark](https://tk2.niway.dev/benchmarks), that took **53.7% fewer output tokens** than hand-written HTML (2,165 against 4,679), and both passed the same 8 of 8 visual checks.
 
 ## Built for speed: Pele + Bun + TypeScript 7
 
