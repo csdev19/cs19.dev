@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#000e1f"/>
+      <stop offset="1" stop-color="#001a3d"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff338f"/>
+      <stop offset="1" stop-color="#f6ae13"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ff9c00"/>
+    </marker>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="8" fill="url(#brand)"/>
+
+  <g font-family="Poppins, Lato, Helvetica, Arial, sans-serif" fill="#f2f2f7">
+    <text x="80" y="120" font-size="44" font-weight="700">Why I built tk2</text>
+    <text x="80" y="172" font-size="23" fill="#b6b6b6">ultra-fast, local-first visual artifacts for any AI agent</text>
+  </g>
+
+  <g font-family="Poppins, Helvetica, Arial, sans-serif" fill="#f2f2f7">
+    <rect x="80" y="250" width="270" height="130" rx="14" fill="#001226" stroke="#e91e63" stroke-width="2"/>
+    <text x="215" y="305" text-anchor="middle" font-size="26" font-weight="600">20 lines of YAML</text>
+    <text x="215" y="342" text-anchor="middle" font-size="17" fill="#b6b6b6">semantic spec</text>
+
+    <g filter="url(#glow)">
+      <rect x="465" y="250" width="270" height="130" rx="14" fill="#001226" stroke="url(#brand)" stroke-width="4"/>
+    </g>
+    <text x="600" y="305" text-anchor="middle" font-size="34" font-weight="700" fill="#ff338f">tk2</text>
+    <text x="600" y="342" text-anchor="middle" font-size="17" fill="#b6b6b6">Pele + Bun + TypeScript 7</text>
+
+    <rect x="850" y="250" width="270" height="130" rx="14" fill="#001226" stroke="#f6ae13" stroke-width="2"/>
+    <text x="985" y="305" text-anchor="middle" font-size="26" font-weight="600">HTML · SVG</text>
+    <text x="985" y="342" text-anchor="middle" font-size="17" fill="#b6b6b6">local, under 50 ms</text>
+  </g>
+
+  <g stroke="#ff9c00" stroke-width="3" fill="none" marker-end="url(#arr)">
+    <path d="M355 315 L455 315"/>
+    <path d="M740 315 L840 315"/>
+  </g>
+
+  <text x="600" y="545" text-anchor="middle" font-family="Poppins, Lato, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#f6ae13">tk2.niway.dev</text>
+</svg>
