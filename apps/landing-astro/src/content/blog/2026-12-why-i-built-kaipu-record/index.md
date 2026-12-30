@@ -7,7 +7,6 @@ heroImage: "./cover.jpg"
 heroAlt: "Kaipu Record's Record screen over a browser window, with the floating camera bubble and the recording control bar visible"
 tags: ["kaipu", "building-in-public"]
 project: "kaipu"
-technologies: ["fe-electron"]
 draft: false
 ---
 
@@ -23,19 +22,19 @@ Why did I build Kaipu? Because I don't like how screenshots work. When I take a 
 
 Record. Screen, system audio, microphone and an optional floating camera bubble, in one take. A global shortcut opens the capture widget ready to record, a small control bar floats near the recording with the timer, pause and stop, and stopping produces a seekable MP4 (H.264 and AAC).
 
-<video autoplay loop muted playsinline aria-label="Starting a recording in Kaipu Record with microphone, system audio and camera on" poster="/blog/kaipu/record.jpg" width="1600" height="900">
+<video controls autoplay loop muted playsinline aria-label="Starting a recording in Kaipu Record with microphone, system audio and camera on" poster="/blog/kaipu/record.jpg" width="1600" height="900">
   <source src="/blog/kaipu/record.mp4" type="video/mp4" />
 </video>
 
 Capture and explain. Take a screenshot of a region and mark it up in place: crop, arrows, boxes, text, and a blur for anything sensitive. Screenshots land in the same library as recordings, so they are never lost in a downloads folder.
 
-<video autoplay loop muted playsinline aria-label="Taking a screenshot of a region in Kaipu Record, marking it up and finding it in the library" poster="/blog/kaipu/screenshot.jpg" width="1600" height="900">
+<video controls autoplay loop muted playsinline aria-label="Taking a screenshot of a region in Kaipu Record, marking it up and finding it in the library" poster="/blog/kaipu/screenshot.jpg" width="1600" height="900">
   <source src="/blog/kaipu/screenshot.mp4" type="video/mp4" />
 </video>
 
 Edit without leaving. Trim the dead air, add notes and slides, export the MP4. The editor stays basic on purpose: it covers what a screen recording usually needs.
 
-<video autoplay loop muted playsinline aria-label="Adding an arrow and a note to a recording in the Kaipu Record editor, then exporting it" poster="/blog/kaipu/editor.jpg" width="1600" height="900">
+<video controls autoplay loop muted playsinline aria-label="Adding an arrow and a note to a recording in the Kaipu Record editor, then exporting it" poster="/blog/kaipu/editor.jpg" width="1600" height="900">
   <source src="/blog/kaipu/editor.mp4" type="video/mp4" />
 </video>
 
