@@ -11,7 +11,7 @@ draft: false
 
 <div data-voice="human" data-source="hook">
 
-This is super simple. In T3 Code I like getting explanations, but they are long paragraphs and I need a lot of mental images to follow them, when the AI could make me a diagram, show me the drawing, do something simpler than only showing me text. So I created a skill and this CLI, so that from a super simple package with few components we can do what we want, without spending extra tokens telling the AI to generate components and write the HTML. Just YAML: a configuration file that already has the instructions can create them. We save tokens and we get a better explanation of the context. That's all.
+This is super simple. In T3 Code I like getting explanations, but they are long paragraphs and I need a lot of mental images to follow them, when the AI could make me a diagram, show me the drawing, do something simpler than only showing me text. So I created a skill and this CLI, so that from a super simple package with only a few components we can do what we want, without spending extra tokens telling the AI to generate components and write the HTML. Just YAML: a configuration file that already has the instructions can create them. We save tokens and we get a better explanation of the context. That's all.
 
 </div>
 
