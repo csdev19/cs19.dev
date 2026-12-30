@@ -24,6 +24,7 @@ import jobsData from "../data/jobs.json";
 import technologiesData from "../data/technologies.json";
 import accomplishmentsData from "../data/accomplishments.json";
 import cvProfiles from "../data/cv-profiles.json";
+import { EMAIL } from "./constants";
 
 // ── Data ────────────────────────────────────────────────────────
 const info = personal.personal_info;
@@ -135,7 +136,8 @@ export const CV_PROFILE_LABELS: Record<CvProfileKey, string> = {
 
 /**
  * Contact details that never ship with the site. Only `scripts/generate-cv.ts`
- * passes them, read from the environment; the CV built in the browser omits them.
+ * passes them, read from the environment. The CV built in the browser omits them
+ * and shows the public email instead.
  */
 export interface PrivateContact {
   fullName?: string;
@@ -147,6 +149,8 @@ export interface PrivateContact {
 export function buildCV(profileKey: CvProfileKey, contact: PrivateContact = {}): Document {
   const profile = (cvProfiles.profiles as Record<string, any>)[profileKey];
   if (!profile) throw new Error(`Unknown profile: ${profileKey}`);
+  // `||`: a blank CV_EMAIL in `.env` also falls back to the public address.
+  const email = contact.email || EMAIL;
 
   // ── PAGE 1 ──────────────────────────────────────────────────
 
@@ -205,22 +209,16 @@ export function buildCV(profileKey: CvProfileKey, contact: PrivateContact = {}):
                   }),
                 ],
               }),
-              ...(contact.email
-                ? [
-                    new Paragraph({
-                      spacing: { after: 10 },
-                      children: [
-                        t("Email: ", { size: 17 }),
-                        new ExternalHyperlink({
-                          link: `mailto:${contact.email}`,
-                          children: [
-                            t(contact.email, { size: 17, color: "0563C1", underline: {} }),
-                          ],
-                        }),
-                      ],
-                    }),
-                  ]
-                : []),
+              new Paragraph({
+                spacing: { after: 10 },
+                children: [
+                  t("Email: ", { size: 17 }),
+                  new ExternalHyperlink({
+                    link: `mailto:${email}`,
+                    children: [t(email, { size: 17, color: "0563C1", underline: {} })],
+                  }),
+                ],
+              }),
               new Paragraph({ children: [t(`Availability: ${info.availability}`, { size: 17 })] }),
             ],
           }),

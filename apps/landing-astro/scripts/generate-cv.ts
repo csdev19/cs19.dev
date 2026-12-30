@@ -7,8 +7,8 @@
  *   bun run scripts/generate-cv.ts fullstack
  *   bun run scripts/generate-cv.ts all          # generates all 3
  *
- * Name, phone, email and LinkedIn come from `.env` (see `.env.example`) and are
- * left out when unset. The output is git-ignored because it may contain them.
+ * Full name, phone and LinkedIn come from `.env` (see `.env.example`) and are left
+ * out when unset; without `CV_EMAIL` the CV shows the public email. The output is git-ignored because it may contain them.
  */
 
 import { mkdirSync, writeFileSync } from "fs";

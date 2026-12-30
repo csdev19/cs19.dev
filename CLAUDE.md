@@ -5,8 +5,9 @@ commands, and the matching page in `docs/features/` before changing the design, 
 
 ## Keep out of this repository
 
-- The author's surname, phone, email address and LinkedIn. The site says "Cristian" and "cs19.dev".
-  Contact details for the CV live in `apps/landing-astro/.env`.
+- The author's surname, phone, LinkedIn and personal email address. The site says "Cristian" and
+  "cs19.dev". The only public address is `EMAIL` in `apps/landing-astro/src/lib/constants.ts`; other
+  contact details for the CV live in `apps/landing-astro/.env`.
 - Unpublished drafts, plans, session notes, and the names of clients or private projects.
 
 Commits, branches and pull requests are public too.

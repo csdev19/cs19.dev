@@ -5,7 +5,7 @@ import { getJob, personal } from "../data";
 import ProjectCard from "../features/projects/project-card.astro";
 import Layout from "../layouts/Layout.astro";
 import { formatDate, getPublishedPosts, postUrl } from "../lib/blog";
-import { GITHUB_URL } from "../lib/constants";
+import { EMAIL, GITHUB_URL } from "../lib/constants";
 import { getHomeProjects, getProjects } from "../lib/projects";
 
 const LATEST_COUNT = 4;
@@ -61,6 +61,7 @@ const jsonLd = {
   jobTitle: personal.personal_info.title,
   description: personal.personal_info.bio,
   url: "https://cs19.dev",
+  email: `mailto:${EMAIL}`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Lima",

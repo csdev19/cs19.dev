@@ -1,11 +1,12 @@
 ---
-import { GITHUB_URL } from "../lib/constants";
+import { EMAIL, GITHUB_URL } from "../lib/constants";
 import Logo from "./logo.astro";
 ---
 
-<footer class="mt-[72px] flex flex-wrap items-center gap-x-5 text-[13px] text-ink-faint">
+<footer class="mt-[72px] flex flex-wrap items-center gap-x-3.5 text-[13px] sm:gap-x-5 text-ink-faint">
   <Logo size={40} />
   <span class="mr-auto">cs19.dev</span>
   <a href="/technologies/" class="flex min-h-11 items-center text-ink-faint hover:text-ink">Technologies</a>
   <a href={GITHUB_URL} class="flex min-h-11 items-center text-ink-faint hover:text-ink">GitHub</a>
+  <a href={`mailto:${EMAIL}`} class="flex min-h-11 items-center text-ink-faint hover:text-ink">Email</a>
 </footer>
