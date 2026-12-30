@@ -23,21 +23,23 @@ Why did I build Kaipu? Because I don't like how screenshots work. When I take a 
 
 Record. Screen, system audio, microphone and an optional floating camera bubble, in one take. A global shortcut opens the capture widget ready to record, a small control bar floats near the recording with the timer, pause and stop, and stopping produces a seekable MP4 (H.264 and AAC).
 
-<video autoplay loop muted playsinline poster="/blog/kaipu/record.jpg" width="1600" height="900">
+<video autoplay loop muted playsinline aria-label="Starting a recording in Kaipu Record with microphone, system audio and camera on" poster="/blog/kaipu/record.jpg" width="1600" height="900">
   <source src="/blog/kaipu/record.mp4" type="video/mp4" />
 </video>
 
 Capture and explain. Take a screenshot of a region and mark it up in place: crop, arrows, boxes, text, and a blur for anything sensitive. Screenshots land in the same library as recordings, so they are never lost in a downloads folder.
 
-<video autoplay loop muted playsinline poster="/blog/kaipu/screenshot.jpg" width="1600" height="900">
+<video autoplay loop muted playsinline aria-label="Taking a screenshot of a region in Kaipu Record, marking it up and finding it in the library" poster="/blog/kaipu/screenshot.jpg" width="1600" height="900">
   <source src="/blog/kaipu/screenshot.mp4" type="video/mp4" />
 </video>
 
 Edit without leaving. Trim the dead air, add notes and slides, export the MP4. The editor stays basic on purpose: it covers what a screen recording usually needs.
 
-<video autoplay loop muted playsinline poster="/blog/kaipu/editor.jpg" width="1600" height="900">
+<video autoplay loop muted playsinline aria-label="Adding an arrow and a note to a recording in the Kaipu Record editor, then exporting it" poster="/blog/kaipu/editor.jpg" width="1600" height="900">
   <source src="/blog/kaipu/editor.mp4" type="video/mp4" />
 </video>
+
+The clips were recorded in July 2026 with v0.4.0, so the current app may look different.
 
 Around those three: a library with search, quality presets from Light to Maximum quality, and configurable global shortcuts, so the app never has to come to the front to start or stop.
 
@@ -75,7 +77,7 @@ How local-first works in practice, Obsidian-style:
 
 ## Where it's at
 
-The latest desktop release is v0.20.0 (2026-12-12). Recording, screenshots, the editor and the library work on macOS. Known rough edges:
+The latest desktop version is v0.20.0 (2026-12-12), published as a pre-release. Recording, screenshots, the editor and the library work on macOS. Known rough edges:
 
 - When recording a full-screen terminal, its last line can be missing from the video. The suspected cause is the floating control bar, which sits over that line and is excluded from the capture.
 

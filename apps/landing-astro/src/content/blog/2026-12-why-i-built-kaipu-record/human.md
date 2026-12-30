@@ -8,7 +8,7 @@ grammar fixes. It is never published: Astro only loads `index.md`.
 
 The author answered in Spanish (2026-10-03). Each section is a literal English
 translation that keeps the author's phrasing, with the original kept below it.
-The author approves or edits the English before the post ships.
+The author approves the English by merging the pull request that publishes it.
 -->
 
 ## hook
